@@ -3683,7 +3683,7 @@ function renderRiwayatAbsensi() {
         let cls = "bg-slate-100 text-slate-600";
         if (text === "Hadir" || text === "Pulang Normal") cls = "bg-emerald-100 text-emerald-800";
         else if (text === "Terlambat" || text === "Pulang Duluan") cls = "bg-amber-100 text-amber-800";
-        else if (text === "Pulang Terlambat") cls = "bg-orange-100 text-orange-800";
+        else if (text === "Pulang Melebihi Jadwal") cls = "bg-orange-100 text-orange-800";
         else if (text === "Izin" || text === "Sakit") cls = "bg-blue-100 text-blue-800";
         return `<span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${cls}">${escapeHTML(text)}</span>`;
     };
@@ -3692,7 +3692,10 @@ function renderRiwayatAbsensi() {
         id: ambil(b, "ID_Absensi", 0), tanggal: ambil(b, "Tanggal", 1),
         nama: ambil(b, "Nama_Pegawai", 4), statusMasuk: ambil(b, "Status", 6),
         masuk: ambil(b, "Jam_Masuk", 7), pulang: ambil(b, "Jam_Pulang", 8),
-        statusPulang: ambil(b, "Status_Pulang", -1),
+        statusPulang: (function () {
+            const nilai = String(ambil(b, "Status_Pulang", -1) || "").trim();
+            return nilai === "Pulang Terlambat" ? "Pulang Melebihi Jadwal" : nilai;
+        })(),
         alasan: ambil(b, "Alasan_Terlambat", -1),
         keteranganTerlambat: ambil(b, "Keterangan_Terlambat", -1),
         alasanPulangDuluan: ambil(b, "Alasan_Pulang_Duluan", -1),
@@ -3910,7 +3913,10 @@ async function muatLaporanAbsensiBulanan() {
                 nama: kolomLaporanAbsensi(baris, headers, "Nama_Pegawai"),
                 kode: kolomLaporanAbsensi(baris, headers, "Kode_Lembaga"),
                 status: kolomLaporanAbsensi(baris, headers, "Status"),
-                statusPulang: kolomLaporanAbsensi(baris, headers, "Status_Pulang"),
+                statusPulang: (function () {
+                    const nilai = String(kolomLaporanAbsensi(baris, headers, "Status_Pulang") || "").trim();
+                    return nilai === "Pulang Terlambat" ? "Pulang Melebihi Jadwal" : nilai;
+                })(),
                 masuk: kolomLaporanAbsensi(baris, headers, "Jam_Masuk"),
                 pulang: kolomLaporanAbsensi(baris, headers, "Jam_Pulang"),
                 alasan: kolomLaporanAbsensi(baris, headers, "Alasan_Terlambat"),
@@ -4025,7 +4031,7 @@ async function muatLaporanAbsensiBulanan() {
             Lainnya: 0,
             "Pulang Duluan": 0,
             "Pulang Normal": 0,
-            "Pulang Terlambat": 0
+            "Pulang Melebihi Jadwal": 0
         };
 
         laporan.forEach(function (baris) {
@@ -4102,7 +4108,7 @@ async function muatLaporanAbsensiBulanan() {
                                                 ? `<div><strong>Terlambat masuk:</strong> ${escapeHTML([b.alasan, b.keteranganTerlambat].filter(Boolean).join(" — "))}</div>`
                                                 : "",
                                             (b.alasanPulangDuluan || b.keteranganPulangDuluan)
-                                                ? `<div class="mt-1"><strong>Pulang duluan:</strong> ${escapeHTML([b.alasanPulangDuluan, b.keteranganPulangDuluan].filter(Boolean).join(" — "))}</div>`
+                                                ? `<div class="mt-1"><strong>Alasan pulang duluan:</strong> ${escapeHTML(b.alasanPulangDuluan || "—")}<br><strong>Penjelasan:</strong> ${escapeHTML(b.keteranganPulangDuluan || "—")}</div>`
                                                 : "",
                                             b.keterangan
                                                 ? `<div class="mt-1"><strong>Keterangan lain:</strong> ${escapeHTML(b.keterangan)}</div>`
