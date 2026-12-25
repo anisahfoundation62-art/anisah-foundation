@@ -870,6 +870,21 @@
 
     </style>
 
+    <style>
+      .impor{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin-bottom:16px;color:#1e293b}
+      .impor.hidden,.impor .hidden{display:none}
+      .impor h3{font-size:18px;font-weight:800;margin:0 0 4px}.impor p{font-size:14px;color:#475569;margin:0 0 12px}
+      .impor-aksi{display:flex;flex-wrap:wrap;gap:10px}
+      .impor-tombol{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #4338ca;border-radius:12px;background:#fff;color:#3730a3;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+      .impor-tombol.utama{background:#4338ca;color:#fff}.impor-tombol.bahaya{border-color:#b91c1c;color:#b91c1c}.impor-tombol:disabled{opacity:.5;cursor:wait}
+      #hasilImporSiswa:not(:empty){margin-top:18px;border-top:1px solid #e2e8f0;padding-top:16px}
+      .impor-angka{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin-bottom:12px}.impor-angka b{font-size:20px;margin-right:5px}
+      .impor-geser{overflow-x:auto;max-height:380px;margin-bottom:14px}.impor table{width:100%;border-collapse:collapse;font-size:14px}
+      .impor th,.impor td{text-align:left;padding:9px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}.impor th{background:#f1f5f9;position:sticky;top:0}
+      .impor .salah{color:#b91c1c;font-weight:600}.impor .mirip{color:#92400e;font-weight:600}
+      .impor-pasang{border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px}
+      .impor-pasang table{margin-bottom:12px}.impor-pasang .beda{background:#fef3c7}
+    </style>
 </head>
 <body class="bg-slate-50 font-sans text-slate-800" onload="inisialisasiAwal()">
 
@@ -1500,6 +1515,18 @@
                 <div class="flex flex-wrap justify-between gap-3 items-center mb-6">
                     <div><h2 class="text-2xl font-black">Data Siswa</h2><p class="text-sm text-slate-500 mt-1">Identitas pendaftar, data siswa, orang tua/wali, dan alamat.</p></div>
                     <button onclick="formTambahSiswa()" class="bg-indigo-700 text-white px-4 py-3 rounded-xl font-bold"><i class="fas fa-user-plus mr-2"></i>Tambah Siswa</button>
+                </div>
+                <div id="panelImporSiswa" class="impor hidden">
+                    <h3>Unggah banyak siswa dari Excel</h3>
+                    <p>Unduh formatnya, isi, lalu unggah. Data diperiksa dulu dan belum disimpan sebelum Anda menekan Simpan.</p>
+                    <div class="impor-aksi">
+                        <a class="impor-tombol" href="format-data-siswa.xlsx" download="Format Data Siswa.xlsx">Unduh format Excel</a>
+                        <button type="button" class="impor-tombol utama" onclick="document.getElementById('fileImporSiswa').click()">Unggah Excel</button>
+                        <button type="button" class="impor-tombol" onclick="muatRiwayatImpor()">Riwayat unggahan</button>
+                        <button type="button" id="btnDataMirip" class="impor-tombol hidden" onclick="muatDataMirip()">Periksa data mirip</button>
+                        <input id="fileImporSiswa" type="file" accept=".xlsx" class="hidden" aria-label="File Excel siswa" onchange="pilihFileImpor(this)">
+                    </div>
+                    <div id="hasilImporSiswa" aria-live="polite"></div>
                 </div>
                 <div class="bg-white rounded-2xl border p-4 mb-4">
                     <input id="cariSiswa" oninput="renderTabelSiswa()" placeholder="Cari ID pendaftar, NISN, nama siswa, atau unit lembaga..." class="w-full md:w-96 p-3 border rounded-xl">
@@ -2814,6 +2841,7 @@ function bukaMenu(menu) {
     } else if (menu === "pegawai") {
         muatDataMenuSekali("pegawai");
     } else if (menu === "siswa") {
+        siapkanPanelImpor();
         muatDataMenuSekali("siswa");
     } else if (menu === "absensi") {
         muatAbsensi();
@@ -5525,6 +5553,161 @@ async function prosesPengajuanIzin(id, keputusan) {
     } catch (error) {
         tampilPesan("Gagal memproses izin", error.message || String(error), "error");
     }
+}
+
+/* ---------------- UNGGAH EXCEL SISWA ---------------- */
+
+const KOLOM_IMPOR = { lembaga: "lembaga", kelaskelompok: "kelas", tahunajaran: "tahun", status: "status", nisn: "nisn",
+    namalengkapsiswa: "nama", jeniskelamin: "jenis_kelamin", tempatlahir: "tempat_lahir", tanggallahir: "tanggal_lahir",
+    namaayah: "nama_ayah", namaibu: "nama_ibu", namawali: "nama_wali", nowaorangtua: "no_wa", alamat: "alamat" };
+let dataImporSiswa = [];
+let pustakaExcel = null;
+
+function siapkanPanelImpor() {
+    const admin = ["Admin_Pusat", "Admin_Lembaga"].includes(sesiAnisah.level);
+    document.getElementById("panelImporSiswa").classList.toggle("hidden", !admin);
+    document.getElementById("btnDataMirip").classList.toggle("hidden", sesiAnisah.level !== "Admin_Pusat");
+    document.getElementById("hasilImporSiswa").innerHTML = "";
+    dataImporSiswa = [];
+}
+
+function isiHasilImpor(html) { document.getElementById("hasilImporSiswa").innerHTML = html; }
+function galatImpor(error) { isiHasilImpor('<p class="salah">' + escapeHTML(error.message || error) + '</p>'); }
+
+function muatPustakaExcel() {
+    if (window.XLSX) return Promise.resolve();
+    if (!pustakaExcel) pustakaExcel = new Promise(function (ok, gagal) {
+        const s = document.createElement("script");
+        s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+        s.onload = ok;
+        s.onerror = function () { pustakaExcel = null; s.remove(); gagal(new Error("Pembaca Excel gagal dimuat. Periksa internet, lalu coba lagi.")); };
+        document.head.appendChild(s);
+    });
+    return pustakaExcel;
+}
+
+function bacaExcelSiswa(buffer) {
+    const buku = XLSX.read(buffer, { type: "array" });
+    const lembar = buku.Sheets["Data Siswa"];
+    if (!lembar) throw new Error('Tab "Data Siswa" tidak ditemukan. Gunakan format Excel dari tombol Unduh.');
+    const baris = XLSX.utils.sheet_to_json(lembar, { header: 1, raw: true, defval: "", blankrows: true });
+    const kolom = (baris[0] || []).map(h => KOLOM_IMPOR[String(h).toLowerCase().replace(/[^a-z]/g, "")] || "");
+    const kurang = Object.values(KOLOM_IMPOR).filter(k => !kolom.includes(k));
+    if (kurang.length) throw new Error("Judul kolom berubah atau hilang: " + kurang.join(", ") + ". Gunakan format aslinya.");
+    const hasil = [];
+    baris.slice(1).forEach(function (r, i) {
+        const d = { baris: i + 2 };
+        let ada = false;
+        kolom.forEach(function (k, j) {
+            if (!k) return;
+            let v = r[j];
+            if (k === "tanggal_lahir" && typeof v === "number") {
+                const t = XLSX.SSF.parse_date_code(v);
+                v = t ? t.y + "-" + String(t.m).padStart(2, "0") + "-" + String(t.d).padStart(2, "0") : "";
+            }
+            d[k] = String(v ?? "").trim();
+            if (d[k]) ada = true;
+        });
+        if (ada) hasil.push(d);
+    });
+    if (!hasil.length) throw new Error('Tab "Data Siswa" masih kosong.');
+    if (hasil.length > 1000) throw new Error("Maksimal 1.000 siswa sekali unggah. Bagi menjadi beberapa file.");
+    return hasil;
+}
+
+async function pilihFileImpor(input) {
+    const file = input.files[0];
+    input.value = "";
+    if (!file) return;
+    dataImporSiswa = [];
+    try {
+        if (file.size > 5 * 1024 * 1024) throw new Error("Ukuran file maksimal 5 MB.");
+        isiHasilImpor("<p>Membaca dan memeriksa file...</p>");
+        await muatPustakaExcel();
+        const data = bacaExcelSiswa(await file.arrayBuffer());
+        const hasil = await apiPost({ action: "siswa_impor_periksa", data: data });
+        dataImporSiswa = data;
+        tampilHasilPeriksa(hasil, file.name);
+    } catch (error) { galatImpor(error); }
+}
+
+function tampilHasilPeriksa(hasil, namaFile) {
+    const r = hasil.ringkasan, siap = r.baru + r.sama + r.mirip;
+    const perlu = hasil.data.filter(d => d.jenis !== "baru");
+    isiHasilImpor(`<h3>Hasil pemeriksaan: ${escapeHTML(namaFile)}</h3>
+      <div class="impor-angka"><span><b>${r.baru}</b>siswa baru</span><span><b>${r.sama}</b>sudah ada di lembaga lain</span><span><b>${r.mirip}</b>mirip data lain</span><span><b>${r.sudah_ada}</b>dilewati</span><span class="${r.salah ? "salah" : ""}"><b>${r.salah}</b>perlu diperbaiki</span></div>
+      ${perlu.length ? `<div class="impor-geser"><table><thead><tr><th>Baris</th><th>Nama</th><th>Lembaga</th><th>Keterangan</th></tr></thead><tbody>${perlu.map(d => `<tr><td>${escapeHTML(d.baris)}</td><td>${escapeHTML(d.nama || "-")}</td><td>${escapeHTML(d.lembaga || "-")}</td><td class="${d.jenis === "salah" ? "salah" : d.jenis === "mirip" ? "mirip" : ""}">${escapeHTML(d.pesan)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      ${r.salah ? "<p>Perbaiki baris yang salah di Excel, lalu unggah lagi. Baris yang sudah tersimpan akan dilewati otomatis.</p>" : ""}
+      <div class="impor-aksi">${siap ? `<button type="button" class="impor-tombol utama" onclick="simpanImporSiswa(this)">Simpan ${siap} siswa</button>` : ""}<button type="button" class="impor-tombol" onclick="siapkanPanelImpor()">Batal</button></div>`);
+}
+
+async function segarkanSiswa() {
+    await muatDataMenuSekali("siswa", true);
+    perbaruiStatistik();
+}
+
+async function simpanImporSiswa(tombol) {
+    if (!dataImporSiswa.length) return;
+    tombol.disabled = true;
+    tombol.textContent = "Menyimpan...";
+    try {
+        const hasil = await apiPost({ action: "siswa_impor_simpan", data: dataImporSiswa });
+        dataImporSiswa = [];
+        isiHasilImpor(`<h3>${escapeHTML(hasil.jumlah)} siswa tersimpan</h3><p>Nomor unggahan: ${escapeHTML(hasil.id_unggahan)}. Kalau salah file, batalkan lewat Riwayat unggahan.</p>`);
+        await segarkanSiswa();
+    } catch (error) {
+        tombol.disabled = false;
+        tombol.textContent = "Coba simpan lagi";
+        tampilPesan("Belum tersimpan", (error.message || error) + " Aman dicoba lagi: siswa yang sudah masuk akan dilewati.", "error");
+    }
+}
+
+async function muatRiwayatImpor() {
+    isiHasilImpor("<p>Memuat riwayat...</p>");
+    try {
+        const data = (await apiPost({ action: "siswa_impor_riwayat" })).data || [];
+        isiHasilImpor("<h3>Riwayat unggahan</h3>" + (data.length ? `<div class="impor-geser"><table><thead><tr><th>Waktu</th><th>Lembaga</th><th>Oleh</th><th>Jumlah</th><th>Status</th><th></th></tr></thead><tbody>${data.map(d => `<tr><td>${escapeHTML(d.waktu)}</td><td>${escapeHTML(d.lembaga)}</td><td>${escapeHTML(d.oleh)}</td><td>${escapeHTML(d.jumlah)}</td><td>${escapeHTML(d.status)}</td><td>${d.status === "Tersimpan" ? `<button type="button" class="impor-tombol bahaya" data-id="${escapeHTML(d.id)}" data-jumlah="${escapeHTML(d.jumlah)}" onclick="batalkanImpor(this)">Batalkan</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "<p>Belum ada unggahan.</p>"));
+    } catch (error) { galatImpor(error); }
+}
+
+async function batalkanImpor(tombol) {
+    if (!confirm(`Hapus ${tombol.dataset.jumlah} data siswa dari unggahan ini? Data siswa lain tidak terhapus.`)) return;
+    tombol.disabled = true;
+    try {
+        await apiPost({ action: "siswa_impor_batal", id_unggahan: tombol.dataset.id });
+        await muatRiwayatImpor();
+        await segarkanSiswa();
+    } catch (error) { tombol.disabled = false; tampilPesan("Gagal membatalkan", error.message, "error"); }
+}
+
+async function muatDataMirip() {
+    isiHasilImpor("<p>Mencari data yang mirip...</p>");
+    try {
+        const hasil = await apiPost({ action: "siswa_mirip_list" });
+        const bidang = [["Nama", "nama"], ["Tanggal lahir", "tanggal_lahir"], ["Nama ibu", "nama_ibu"], ["Nama ayah", "nama_ayah"], ["NISN", "nisn"], ["Lembaga", "lembaga"], ["ID Anak", "id"]];
+        const isi = (x, k) => Array.isArray(x[k]) ? x[k].join(", ") : (x[k] || "-");
+        isiHasilImpor(`<h3>Data mirip yang perlu diputuskan: ${hasil.data.length}</h3><p>Cocokkan dengan Kartu Keluarga atau akta. Perbedaan diberi warna kuning.</p>` +
+            hasil.data.map(p => `<div class="impor-pasang"><div class="impor-geser"><table><tbody>${bidang.map(([l, k]) => `<tr class="${!["lembaga", "id"].includes(k) && isi(p.a, k) !== isi(p.b, k) ? "beda" : ""}"><th>${l}</th><td>${escapeHTML(isi(p.a, k))}</td><td>${escapeHTML(isi(p.b, k))}</td></tr>`).join("")}</tbody></table></div><div class="impor-aksi" data-a="${escapeHTML(p.a.id)}" data-b="${escapeHTML(p.b.id)}"><button type="button" class="impor-tombol utama" onclick="putuskanMirip(this,'gabung')">Anak yang sama, gabungkan</button><button type="button" class="impor-tombol" onclick="putuskanMirip(this,'beda')">Anak berbeda</button></div></div>`).join("") +
+            (hasil.gabungan.length ? `<h3>Penggabungan terakhir</h3><div class="impor-geser"><table><tbody>${hasil.gabungan.map(g => `<tr><td>${escapeHTML(g.nama)}</td><td>${escapeHTML(g.lain)} ke ${escapeHTML(g.tetap)}</td><td>${escapeHTML(g.oleh)}</td><td><button type="button" class="impor-tombol bahaya" data-id="${escapeHTML(g.id)}" onclick="batalkanGabung(this)">Pisahkan lagi</button></td></tr>`).join("")}</tbody></table></div>` : ""));
+    } catch (error) { galatImpor(error); }
+}
+
+async function putuskanMirip(tombol, keputusan) {
+    const d = tombol.parentElement.dataset;
+    if (keputusan === "gabung" && !confirm("Yakin ini anak yang sama? Riwayat keduanya akan memakai satu ID.")) return;
+    tombol.disabled = true;
+    try {
+        await apiPost({ action: "siswa_mirip_putuskan", id_a: d.a, id_b: d.b, keputusan: keputusan });
+        await muatDataMirip();
+    } catch (error) { tombol.disabled = false; tampilPesan("Gagal menyimpan keputusan", error.message, "error"); }
+}
+
+async function batalkanGabung(tombol) {
+    tombol.disabled = true;
+    try {
+        await apiPost({ action: "siswa_gabung_batal", id_keputusan: tombol.dataset.id });
+        await muatDataMirip();
+    } catch (error) { tombol.disabled = false; tampilPesan("Gagal memisahkan", error.message, "error"); }
 }
 </script>
 
