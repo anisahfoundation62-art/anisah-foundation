@@ -5803,7 +5803,7 @@ function htmlLaporanAnak(nama, lembaga, bulan) {
     const judulBulan = new Date(bulan + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" });
     return `<div class="lap"><h2>${e(nama)}</h2><p class="lap-redup">Laporan ${e(judulBulan)}</p>` + lembaga.map(l => {
         const h = l.hadir, ada = h.H + h.I + h.S + h.A;
-        return `<section class="lap-unit"><h3>${e(l.lembaga)}</h3><p class="lap-redup">${[l.kelas && "Kelas " + l.kelas, l.tahun, l.status !== "Aktif" && l.status].filter(Boolean).map(e).join(" · ")}</p>
+        return `<section class="lap-unit"><h3>${e(l.lembaga)}</h3><p class="lap-redup">${[/^(\d|[IVX]+\b|[A-Z]$)/.test(l.kelas) ? "Kelas " + l.kelas : l.kelas, l.tahun, l.status !== "Aktif" && l.status].filter(Boolean).map(e).join(" · ")}</p>
           <h4>Kehadiran</h4>${ada ? `<p class="lap-hadir"><span><b>${h.H}</b> hadir</span><span><b>${h.I}</b> izin</span><span><b>${h.S}</b> sakit</span><span><b>${h.A}</b> alpa</span></p>${l.tidak_hadir.length ? `<p class="lap-redup">${l.tidak_hadir.map(t => e(tgl(t.tanggal) + " " + t.status.toLowerCase())).join(", ")}</p>` : ""}` : '<p class="lap-redup">Belum ada catatan kehadiran bulan ini.</p>'}
           <h4>${{ tpq: "Perkembangan mengaji", nilai: "Nilai", madin: "Hafalan", harian: "Catatan perkembangan" }[l.tipe] || "Catatan"}</h4>${l.catatan.length ? `<ul>${l.catatan.map(c => `<li><time>${e(tgl(c.tanggal))}</time><div>${[c.jenis, c.materi, c.capaian].filter(Boolean).length || c.nilai ? `<strong>${e([c.jenis, c.materi, c.capaian].filter(Boolean).join(" · "))}${c.nilai ? `${c.jenis || c.materi || c.capaian ? ": " : ""}${e(c.nilai)}` : ""}</strong>` : ""}${c.catatan ? `<p>${e(c.catatan)}</p>` : ""}<small>${e(c.oleh)}</small></div></li>`).join("")}</ul>` : '<p class="lap-redup">Belum ada catatan bulan ini.</p>'}
         </section>`;
@@ -6047,16 +6047,17 @@ function siapkanKeuangan() {
 async function bukaTabUang(tab) {
     const u = ++ku.urut, b = kuBendahara();
     ku.tab = tab;
-    const daftar = [["periksa", "Perlu diperiksa"], ["tagihan", "Tagihan"]].concat(b ? [["buat", "Buat tagihan"], ["tunai", "Bayar tunai"]] : [], [["rekap", "Rekap"]], b ? [] : [["atur", "Pengaturan"]]);
+    const daftar = [["periksa", "Perlu diperiksa"], ["tagihan", "Tagihan"]].concat(b ? [["buat", "Buat tagihan"], ["tunai", "Catat pembayaran"], ["ingat", "Pengingat WA"]] : [], [["rekap", "Rekap"]], b ? [] : [["atur", "Pengaturan"]]);
     document.getElementById("kuTab").innerHTML = daftar.map(([k, l]) => `<button type="button" class="impor-tombol ${k === tab ? "utama" : ""}" aria-pressed="${k === tab}" onclick="bukaTabUang('${k}')">${l}</button>`).join("");
     kuHtml("<p>Memuat...</p>");
     try {
         if (!ku.atur || tab === "atur") ku.atur = await apiPost({ action: "uang_atur" });
         if (["buat"].includes(tab)) ku.siswa = (await apiPost({ action: "uang_siswa" })).data;
         if (["tagihan", "tunai"].includes(tab)) ku.tagihan = (await apiPost({ action: "tagihan_list" })).data;
+        if (tab === "ingat") ku.ingat = await apiPost({ action: "pengingat_list" });
         if (tab === "periksa") ku.periksa = (await apiPost({ action: "bayar_periksa_list" })).data;
         if (u !== ku.urut) return;
-        ({ periksa: kuPeriksa, tagihan: kuTagihan, buat: kuBuat, tunai: kuTunai, rekap: kuRekap, atur: kuAtur })[tab]();
+        ({ periksa: kuPeriksa, tagihan: kuTagihan, buat: kuBuat, tunai: kuTunai, ingat: kuIngat, rekap: kuRekap, atur: kuAtur })[tab]();
     } catch (error) { if (u === ku.urut) kuHtml('<p class="salah">' + escapeHTML(error.message || error) + "</p>"); }
 }
 
@@ -6076,7 +6077,8 @@ function kuProses(tombol, terima) {
     return pkSimpan(tombol, async function () {
         if (!terima && !confirm("Tolak pembayaran ini? Wali akan melihat alasannya.")) return;
         const h = await apiPost({ action: "bayar_proses", id: p.id, terima: terima, jumlah: f("jumlah").value, catatan: f("catatan").value, sudah_cek: f("cek").checked });
-        await tampilPesan(terima ? "Pembayaran diterima" : "Pembayaran ditolak", terima ? "Kuitansi " + h.bayar.kuitansi : "", "success");
+        if (terima) return kuSelesai(h, "periksa");
+        await tampilPesan("Pembayaran ditolak", "", "success");
         await bukaTabUang("periksa");
     });
 }
@@ -6136,7 +6138,7 @@ function kuSimpanTagihan(tombol) {
 }
 
 function kuTunai() {
-    kuHtml(`<label class="pk-cari">Cari siswa<input id="kuCari" oninput="kuGambarTunai()" placeholder="Minimal dua huruf nama siswa"></label><div id="kuPilih" class="pk-pilih"></div><div class="pk-form"><label>Nama pembayar<input id="kuPembayar" maxlength="100"></label><label>Uang yang diterima<input id="kuJumlah" inputmode="numeric"></label></div><button type="button" class="impor-tombol utama" onclick="kuSimpanTunai(this)">Simpan dan buat kuitansi</button>`);
+    kuHtml(`<label class="pk-cari">Cari siswa<input id="kuCari" oninput="kuGambarTunai()" placeholder="Minimal dua huruf nama siswa"></label><div id="kuPilih" class="pk-pilih"></div><div class="pk-form"><label>Nama pembayar<input id="kuPembayar" maxlength="100"></label><label>Uang yang diterima<input id="kuJumlah" inputmode="numeric"></label><label>Cara bayar<select id="kuCara" onchange="document.getElementById('kuBCek').classList.toggle('hidden',this.value!=='Transfer')"><option>Tunai</option><option>Transfer</option></select></label></div><label id="kuBCek" class="ku-cek hidden"><input id="kuCek" type="checkbox"><span>Uangnya sudah saya lihat di mutasi rekening.</span></label><button type="button" class="impor-tombol utama" onclick="kuSimpanTunai(this)">Simpan dan buat kuitansi</button>`);
     document.getElementById("kuPilih")._pilih = new Set();
     kuGambarTunai();
 }
@@ -6150,11 +6152,43 @@ function kuSimpanTunai(tombol) {
     return pkSimpan(tombol, async function () {
         const tagihan = [...document.getElementById("kuPilih")._pilih], jumlah = document.getElementById("kuJumlah").value;
         if (!tagihan.length) throw new Error("Pilih tagihan yang dibayar.");
-        if (!confirm("Terima uang tunai " + kuUang(kuAngka(jumlah)) + "?")) return;
-        const h = await apiPost({ action: "bayar_tunai", tagihan: tagihan, jumlah: jumlah, pembayar: document.getElementById("kuPembayar").value });
-        ku.bayar = [h.bayar];
-        kuHtml(`<h3>Pembayaran tersimpan</h3><p>${escapeHTML(h.bayar.kuitansi)}, ${kuUang(h.bayar.diterima)}</p><div class="impor-aksi"><button type="button" class="impor-tombol utama" onclick="cetakIsi(htmlKuitansi(ku.bayar[0]))">Cetak kuitansi</button><button type="button" class="impor-tombol" onclick="bukaTabUang('tunai')">Pembayaran berikutnya</button></div>`);
+        const cara = document.getElementById("kuCara").value;
+        if (!confirm(`Catat pembayaran ${cara.toLowerCase()} ${kuUang(kuAngka(jumlah))}?`)) return;
+        const h = await apiPost({ action: "bayar_tunai", tagihan: tagihan, jumlah: jumlah, cara: cara, sudah_cek: document.getElementById("kuCek").checked, pembayar: document.getElementById("kuPembayar").value });
+        kuSelesai(h, "tunai");
     });
+}
+const kuWa = (wa, teks) => `https://wa.me/${encodeURIComponent(wa)}?text=${encodeURIComponent(teks)}`;
+function kuSelesai(h, tab) {
+    const b = h.bayar, r = b.rincian.filter(x => x.jumlah);
+    ku.bayar = [b];
+    const teks = `Assalamu'alaikum, Bapak/Ibu ${b.pembayar}.\n\nPembayaran sudah kami terima. Jazakumullah khairan.\n\nKuitansi: ${b.kuitansi}\n${r.map(x => `- ${x.nama}, ${x.lembaga}: ${kuNama(x)} ${kuUang(x.jumlah)}`).join("\n")}\nJumlah: ${kuUang(b.diterima)}\n\nBendahara Yayasan Anisah Foundation`;
+    kuHtml(`<h3>Pembayaran tersimpan</h3><p>${escapeHTML(b.kuitansi)}, ${kuUang(b.diterima)}</p><div class="impor-aksi">${h.wa ? `<a class="impor-tombol utama" href="${escapeHTML(kuWa(h.wa, teks))}" target="_blank" rel="noopener noreferrer">Kirim kuitansi lewat WA</a>` : ""}<button type="button" class="impor-tombol" onclick="cetakIsi(htmlKuitansi(ku.bayar[0]))">Cetak kuitansi</button><button type="button" class="impor-tombol" onclick="bukaTabUang('${tab}')">Pembayaran berikutnya</button></div>`);
+}
+
+function kuIngat() {
+    kuHtml(`<p>Klik Kirim WA, periksa pesannya, lalu tekan kirim di WhatsApp. Satu keluarga cukup satu pesan.</p><div class="pk-form"><label>Tampilkan<select id="kuSaring" onchange="kuGambarIngat()"><option value="semua">Semua yang belum lunas</option><option value="dekat">Jatuh tempo 7 hari lagi atau sudah lewat</option><option value="lewat">Sudah lewat jatuh tempo</option></select></label><label>Cari<input id="kuCari" oninput="kuGambarIngat()" placeholder="Nama wali atau siswa"></label></div><div id="kuDaftar"></div>`);
+    kuGambarIngat();
+}
+function kuPesanIngat(g) {
+    const kini = tanggalHariIni(), r = ku.ingat.rekening, lewat = g.isi.some(t => t.jatuh_tempo < kini);
+    return `Assalamu'alaikum, Bapak/Ibu ${g.nama}.\n\n${lewat ? "Kami mengingatkan ada tagihan ananda yang belum tercatat lunas:" : "Berikut informasi tagihan ananda:"}\n${g.isi.map(t => `- ${t.nama}, ${t.lembaga}: ${kuNama(t)} ${kuUang(t.sisa)} (jatuh tempo ${kuTgl(t.jatuh_tempo)})`).join("\n")}\nJumlah: ${kuUang(g.isi.reduce((n, t) => n + t.sisa, 0))}\n\n${r ? `Pembayaran bisa tunai di kantor atau transfer ke:\n${r.bank} ${r.nomor}\na.n. ${r.nama}\n\nSetelah transfer, mohon kirim foto buktinya dengan membalas pesan ini atau lewat anisahfoundation.com/wali.html.` : "Pembayaran bisa dilakukan di kantor."}\n\nKalau sudah membayar atau ada kendala, silakan kabari kami. Terima kasih.\n\nBendahara Yayasan Anisah Foundation`;
+}
+function kuGambarIngat() {
+    const v = i => document.getElementById(i).value, kini = tanggalHariIni(), d = new Date();
+    d.setDate(d.getDate() + 7);
+    const batas = { semua: "9999", dekat: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, lewat: "" }[v("kuSaring")], cari = v("kuCari").toLowerCase().trim();
+    ku.pesan = ku.ingat.data.map(g => ({ ...g, isi: g.tagihan.filter(t => batas ? t.jatuh_tempo <= batas : t.jatuh_tempo < kini) })).filter(g => g.isi.length && [g.nama, ...g.isi.map(t => t.nama)].join(" ").toLowerCase().includes(cari)).sort((a, b) => a.terakhir.localeCompare(b.terakhir) || a.nama.localeCompare(b.nama));
+    const m = ku.ingat.masalah;
+    document.getElementById("kuDaftar").innerHTML = (ku.pesan.length ? `<div class="impor-geser" style="max-height:none"><table><thead><tr><th>Wali</th><th>Tagihan</th><th>Jumlah</th><th>Terakhir diingatkan</th><th></th></tr></thead><tbody>${ku.pesan.map((g, i) => `<tr><td>${escapeHTML(g.nama)}<br><small>${escapeHTML(waTampil(g.wa))}</small></td><td>${g.isi.map(t => escapeHTML(t.nama + ", " + kuNama(t))).join("<br>")}</td><td>${kuUang(g.isi.reduce((n, t) => n + t.sisa, 0))}</td><td>${g.terakhir ? escapeHTML(kuTgl(g.terakhir)) : "Belum pernah"}</td><td><a class="impor-tombol utama" href="${escapeHTML(kuWa(g.wa, kuPesanIngat(g)))}" target="_blank" rel="noopener noreferrer" onclick="kuCatatIngat(this,${i})">Kirim WA</a></td></tr>`).join("")}</tbody></table></div>` : "<p>Tidak ada tagihan di pilihan ini.</p>") + (m.length ? `<h3>Tidak bisa dikirim otomatis: ${m.length} siswa</h3><p>Perbaiki nomor WA atau buatkan akun wali lebih dulu.</p><ul class="ku-rinci">${m.slice(0, 100).map(x => `<li>${escapeHTML(x.nama)}, ${escapeHTML(x.lembaga)}: ${escapeHTML(x.alasan)}</li>`).join("")}</ul>` : "");
+}
+function kuCatatIngat(tautan, i) {
+    const g = ku.pesan[i], asli = ku.ingat.data.find(x => x.wa === g.wa);
+    tautan.classList.remove("utama");
+    tautan.textContent = "Kirim ulang";
+    tautan.closest("tr").children[3].textContent = "Baru saja dibuka";
+    if (asli) asli.terakhir = tanggalHariIni() + " 23:59:59";
+    apiPost({ action: "pengingat_catat", wa: g.wa }).catch(() => {});
 }
 
 function htmlKuitansi(b) {
