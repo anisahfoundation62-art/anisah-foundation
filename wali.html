@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portal Wali Murid | Yayasan Anisah Foundation</title>
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f1f5f1;color:#1c2938;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+header{background:#203b60;color:#fff}.isi{max-width:720px;margin:auto;padding:14px 16px}
+header .isi{display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{display:block;line-height:1.3}header span{font-size:14px;opacity:.9}
+.kartu{background:#fff;border:1px solid #d5dce5;border-radius:12px;padding:20px;max-width:440px;margin:24px auto}
+h1{font-size:22px;margin:0 0 4px}.redup{color:#526173;font-size:15px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0}input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px 12px;font:inherit;font-weight:400;border:1px solid #8796a8;border-radius:9px;background:#fff;color:inherit}
+button{min-height:46px;padding:10px 18px;font:inherit;font-weight:700;border-radius:9px;border:1px solid #203b60;background:#fff;color:#203b60;cursor:pointer}
+button.utama,button[aria-pressed=true]{background:#2a6239;border-color:#2a6239;color:#fff}button.utama{width:100%}button:disabled{opacity:.6}
+header button{background:transparent;color:#fff;border-color:#a9b8cb}:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+.salah{color:#9c2525;font-weight:600;margin:10px 0 0}.anak{display:flex;flex-wrap:wrap;gap:8px}
+#laporan{margin:18px 0}
+.lap{color:#1c2938}.lap h2{font-size:22px;font-weight:800;margin:0}.lap h3{font-size:17px;font-weight:800;margin:0;color:#203b60}.lap h4{font-size:14px;font-weight:700;margin:16px 0 6px;color:#2a6239}
+.lap p{margin:0 0 6px;font-size:15px}.lap .lap-redup,.lap small{color:#526173;font-size:14px}
+.lap-unit{border:1px solid #d5dce5;border-radius:12px;padding:16px;margin-top:14px;background:#fff;break-inside:avoid-page}
+.lap .lap-hadir{display:flex;flex-wrap:wrap;gap:4px 20px}.lap-hadir b{font-size:20px}
+.lap ul{list-style:none;margin:0;padding:0}.lap li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4e9ef;font-size:15px;overflow-wrap:anywhere}.lap li:first-child{border-top:0}
+.lap time{color:#526173;font-size:14px}.lap li p{margin:2px 0;white-space:pre-line}
+
+@media print{header,.alat{display:none!important}body{background:#fff}.isi{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="isi"><div><strong>Portal Wali Murid</strong><span>Yayasan Anisah Foundation</span></div><button id="keluar" hidden>Keluar</button></div></header>
+<main class="isi">
+ <form id="fMasuk" class="kartu"><h1>Masuk</h1><p class="redup">Gunakan nomor WhatsApp yang terdaftar di sekolah.</p>
+  <label>Nomor WhatsApp<input id="wa" type="tel" autocomplete="username" required placeholder="0812..."></label>
+  <label>PIN 6 angka<input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
+  <button class="utama">Masuk</button><p class="salah" role="alert"></p>
+  <p class="redup">Belum punya akun atau lupa PIN? Hubungi admin lembaga anak Anda.</p></form>
+ <form id="fPin" class="kartu" hidden><h1>Buat PIN baru</h1><p class="redup">Pilih 6 angka yang mudah Anda ingat, tetapi sulit ditebak. Jangan memakai tanggal lahir.</p>
+  <label>PIN sekarang<input id="pinLama" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
+  <label>PIN baru<input id="pinBaru" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+  <label>Ulangi PIN baru<input id="pinUlang" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+  <button class="utama">Simpan PIN</button><p class="salah" role="alert"></p></form>
+ <div id="beranda" hidden>
+  <div class="alat"><h1 id="sapa"></h1><div id="anak" class="anak" role="group" aria-label="Pilih anak"></div>
+   <label>Bulan<select id="bulan"></select></label></div>
+  <div id="laporan" aria-live="polite"></div>
+  <div class="alat anak"><button id="cetak">Cetak laporan</button><button id="gantiPin">Ganti PIN</button></div>
+ </div>
+</main>
+<script>
+const SERVER = "https://script.google.com/macros/s/AKfycbyDHkavtilyy1SIfrA2k5Fm0weRmK8JsVvj5SlSnBUdLWM6lU2b6G1uu2dhspfe3hlm9A/exec";
+const $ = id => document.getElementById(id);
+let token = "", data = null, pilih = 0, urut = 0;
+function htmlLaporanAnak(nama, lembaga, bulan) {
+    const e = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const tgl = t => new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    const judulBulan = new Date(bulan + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    return `<div class="lap"><h2>${e(nama)}</h2><p class="lap-redup">Laporan ${e(judulBulan)}</p>` + lembaga.map(l => {
+        const h = l.hadir, ada = h.H + h.I + h.S + h.A;
+        return `<section class="lap-unit"><h3>${e(l.lembaga)}</h3><p class="lap-redup">${[l.kelas && "Kelas " + l.kelas, l.tahun, l.status !== "Aktif" && l.status].filter(Boolean).map(e).join(" · ")}</p>
+          <h4>Kehadiran</h4>${ada ? `<p class="lap-hadir"><span><b>${h.H}</b> hadir</span><span><b>${h.I}</b> izin</span><span><b>${h.S}</b> sakit</span><span><b>${h.A}</b> alpa</span></p>${l.tidak_hadir.length ? `<p class="lap-redup">${l.tidak_hadir.map(t => e(tgl(t.tanggal) + " " + t.status.toLowerCase())).join(", ")}</p>` : ""}` : '<p class="lap-redup">Belum ada catatan kehadiran bulan ini.</p>'}
+          <h4>${{ tpq: "Perkembangan mengaji", nilai: "Nilai", madin: "Hafalan", harian: "Catatan perkembangan" }[l.tipe] || "Catatan"}</h4>${l.catatan.length ? `<ul>${l.catatan.map(c => `<li><time>${e(tgl(c.tanggal))}</time><div>${[c.jenis, c.materi, c.capaian].filter(Boolean).length || c.nilai ? `<strong>${e([c.jenis, c.materi, c.capaian].filter(Boolean).join(" · "))}${c.nilai ? `${c.jenis || c.materi || c.capaian ? ": " : ""}${e(c.nilai)}` : ""}</strong>` : ""}${c.catatan ? `<p>${e(c.catatan)}</p>` : ""}<small>${e(c.oleh)}</small></div></li>`).join("")}</ul>` : '<p class="lap-redup">Belum ada catatan bulan ini.</p>'}
+        </section>`;
+    }).join("") + "</div>";
+}
+
+function ingat(t) { token = t; try { t ? sessionStorage.setItem("wali", t) : sessionStorage.removeItem("wali"); } catch (e) {} }
+async function kirim(action, isi) {
+  let h;
+  try { h = await (await fetch(SERVER, { method: "POST", body: JSON.stringify({ action, token, ...isi }) })).json(); }
+  catch (e) { throw new Error("Tidak bisa terhubung. Periksa internet, lalu coba lagi."); }
+  if (h.status !== "sukses") throw new Error(h.pesan || "Permintaan gagal.");
+  return h;
+}
+function tampil(id) { ["fMasuk", "fPin", "beranda"].forEach(x => $(x).hidden = x !== id); $("keluar").hidden = id === "fMasuk"; }
+function keluar(pesan) { ingat(""); data = null; $("laporan").innerHTML = ""; tampil("fMasuk"); $("fMasuk").querySelector(".salah").textContent = pesan || ""; }
+function formulir(id, fn) {
+  $(id).onsubmit = async e => {
+    e.preventDefault(); const f = e.currentTarget, b = f.querySelector(".utama"), s = f.querySelector(".salah"); b.disabled = true; s.textContent = "";
+    try { await fn(); f.reset(); } catch (x) { if (/^Sesi berakhir/.test(x.message)) keluar(x.message); else s.textContent = x.message; } finally { b.disabled = false; }
+  };
+}
+formulir("fMasuk", async () => { const h = await kirim("wali_login", { wa: $("wa").value, pin: $("pin").value }); ingat(h.token); if (h.wajib_ganti) tampil("fPin"); else await muat(); });
+formulir("fPin", async () => {
+  if ($("pinBaru").value !== $("pinUlang").value) throw new Error("PIN baru tidak sama. Ketik ulang.");
+  await kirim("wali_ganti_pin", { pin_lama: $("pinLama").value, pin_baru: $("pinBaru").value }); await muat();
+});
+$("keluar").onclick = () => { kirim("wali_keluar").catch(() => {}); keluar(); };
+$("gantiPin").onclick = () => tampil("fPin");
+$("cetak").onclick = () => window.print();
+$("bulan").onchange = () => muat();
+const kini = new Date();
+for (let i = 0; i < 12; i++) { const d = new Date(kini.getFullYear(), kini.getMonth() - i, 1); $("bulan").add(new Option(d.toLocaleDateString("id-ID", { month: "long", year: "numeric" }), d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"))); }
+async function muat() {
+  const u = ++urut; tampil("beranda"); $("laporan").innerHTML = "<p>Memuat laporan...</p>";
+  try { const h = await kirim("wali_data", { bulan: $("bulan").value }); if (u !== urut) return; data = h; gambar(); }
+  catch (e) { if (u !== urut) return; if (/^Sesi berakhir/.test(e.message)) return keluar(e.message); if (/^Ganti PIN/.test(e.message)) return tampil("fPin"); $("laporan").innerHTML = ""; const p = document.createElement("p"); p.className = "salah"; p.textContent = e.message; $("laporan").append(p); }
+}
+function gambar() {
+  $("sapa").textContent = "Assalamu'alaikum, " + data.nama;
+  if (pilih >= data.anak.length) pilih = 0;
+  $("anak").replaceChildren(...data.anak.map((a, i) => { const b = document.createElement("button"); b.textContent = a.nama; b.setAttribute("aria-pressed", i === pilih); b.onclick = () => { pilih = i; gambar(); }; return b; }));
+  const a = data.anak[pilih]; $("laporan").innerHTML = a ? htmlLaporanAnak(a.nama, a.lembaga, $("bulan").value) : "<p>Akun ini belum terhubung dengan anak. Hubungi admin.</p>";
+}
+try { token = sessionStorage.getItem("wali") || ""; } catch (e) {}
+if (token) muat();
+</script>
+</body>
+</html>

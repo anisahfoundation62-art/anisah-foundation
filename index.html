@@ -883,6 +883,24 @@
       .impor th,.impor td{text-align:left;padding:9px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}.impor th{background:#f1f5f9;position:sticky;top:0}
       .impor .salah{color:#b91c1c;font-weight:600}.impor .mirip{color:#92400e;font-weight:600}
       .impor-pasang{border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px}
+      .impor,.impor *{box-sizing:border-box}
+      .pk-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}.pk-form label,.pk-cari{display:block;font-size:14px;font-weight:700}
+      .impor .hidden{display:none!important}
+      .impor select,.impor input:not([type=radio]):not([type=checkbox]):not([type=file]){display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #94a3b8;border-radius:10px;background:#fff;font-size:16px;font-weight:400}
+      .pk-isi:not(:empty){margin-top:18px}.pk-isi .impor-tombol{margin-top:4px}
+      .pk-daftar{margin-bottom:14px}.pk-daftar fieldset{border:0;border-bottom:1px solid #e2e8f0;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      .pk-daftar legend{float:left;flex:1 1 200px;font-weight:700;font-size:15px}.pk-daftar label{cursor:pointer}.pk-daftar input{position:absolute;opacity:0}
+      .pk-daftar span{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:14px}
+      .pk-daftar input:checked+span{background:#1e3a5f;color:#fff;border-color:#1e3a5f;font-weight:700}.pk-daftar input:focus-visible+span{outline:3px solid #f59e0b}
+      .pk-pilih{max-height:300px;overflow:auto;margin:10px 0}.pk-pilih label{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid #e2e8f0;font-size:14px;cursor:pointer}.pk-pilih input{width:20px;height:20px;flex-shrink:0}
+      .pk-tabel{max-height:none}.pk-tabel td{min-width:140px}
+      @media(max-width:640px){.pk-tabel thead{display:none}.pk-tabel table,.pk-tabel tbody,.pk-tabel tr,.pk-tabel td,.pk-tabel th{display:block;width:100%}.pk-tabel th{position:static}.pk-tabel td{border:0;padding:6px 0}.pk-tabel td::before{content:attr(data-label);font-size:13px;font-weight:700}.pk-tabel tr{margin-bottom:16px}}
+      .lap{color:#1c2938}.lap h2{font-size:22px;font-weight:800;margin:0}.lap h3{font-size:17px;font-weight:800;margin:0;color:#203b60}.lap h4{font-size:14px;font-weight:700;margin:16px 0 6px;color:#2a6239}
+      .lap p{margin:0 0 6px;font-size:15px}.lap .lap-redup,.lap small{color:#526173;font-size:14px}
+      .lap-unit{border:1px solid #d5dce5;border-radius:12px;padding:16px;margin-top:14px;background:#fff;break-inside:avoid-page}
+      .lap .lap-hadir{display:flex;flex-wrap:wrap;gap:4px 20px}.lap-hadir b{font-size:20px}
+      .lap ul{list-style:none;margin:0;padding:0}.lap li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4e9ef;font-size:15px;overflow-wrap:anywhere}.lap li:first-child{border-top:0}
+      .lap time{color:#526173;font-size:14px}.lap li p{margin:2px 0;white-space:pre-line}
       .impor-pasang table{margin-bottom:12px}.impor-pasang .beda{background:#fef3c7}
     </style>
 </head>
@@ -949,6 +967,10 @@
                         <span class="w-9 h-9 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center"><i class="fas fa-users"></i></span>
                         <span>Portal Pegawai</span>
                     </button>
+                    <a href="wali.html" class="w-full flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+                        <span class="w-9 h-9 rounded-lg bg-green-100 text-green-700 flex items-center justify-center"><i class="fas fa-people-roof"></i></span>
+                        <span>Portal Wali Murid</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1406,6 +1428,12 @@
                 <button onclick="bukaMenu('siswa')" data-menu="siswa" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
                     <i class="fas fa-user-graduate w-6 text-indigo-600"></i>Data Siswa
                 </button>
+                <button onclick="bukaMenu('perkembangan')" data-menu="perkembangan" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
+                    <i class="fas fa-chart-line w-6 text-indigo-600"></i>Perkembangan Siswa
+                </button>
+                <button onclick="bukaMenu('wali')" data-menu="wali" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
+                    <i class="fas fa-people-roof w-6 text-indigo-600"></i>Akun Wali Murid
+                </button>
                 
                 <button onclick="bukaMenu('absensi')" data-menu="absensi" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
                     <i class="fas fa-calendar-check w-6 text-indigo-600"></i>Absensi Pegawai
@@ -1532,6 +1560,39 @@
                     <input id="cariSiswa" oninput="renderTabelSiswa()" placeholder="Cari ID pendaftar, NISN, nama siswa, atau unit lembaga..." class="w-full md:w-96 p-3 border rounded-xl">
                 </div>
                 <div id="kontenSiswa" class="bg-white rounded-2xl border p-5 overflow-x-auto">Memuat data siswa...</div>
+            </section>
+
+            <section id="page-perkembangan" class="page-portal hidden">
+                <div class="mb-6"><h2 class="text-2xl font-black">Perkembangan Siswa</h2><p class="text-sm text-slate-500 mt-1">Isian ini akan terlihat oleh wali murid.</p></div>
+                <div class="impor">
+                    <div class="pk-form">
+                        <label id="pkBlokUnit" class="hidden">Lembaga<select id="pkUnit" onchange="muatSiswaPerkembangan()"></select></label>
+                        <label>Kelas<select id="pkKelas" onchange="gambarPerkembangan()"></select></label>
+                        <label id="pkBlokTanggal">Tanggal<input id="pkTanggal" type="date" onchange="gambarPerkembangan()"></label>
+                    </div>
+                    <div class="impor-aksi" role="group" aria-label="Jenis isian">
+                        <button type="button" class="impor-tombol" data-pk="hadir" onclick="pilihTabPerkembangan('hadir')">Kehadiran</button>
+                        <button type="button" class="impor-tombol" data-pk="catatan" onclick="pilihTabPerkembangan('catatan')">Nilai dan catatan</button>
+                        <button type="button" class="impor-tombol" data-pk="riwayat" onclick="pilihTabPerkembangan('riwayat')">Riwayat catatan</button>
+                        <button type="button" class="impor-tombol" data-pk="laporan" onclick="pilihTabPerkembangan('laporan')">Laporan anak</button>
+                    </div>
+                    <div id="pkIsi" class="pk-isi"></div>
+                </div>
+            </section>
+
+            <section id="page-wali" class="page-portal hidden">
+                <div class="mb-6"><h2 class="text-2xl font-black">Akun Wali Murid</h2><p class="text-sm text-slate-500 mt-1">Satu akun untuk semua anak dalam satu keluarga.</p></div>
+                <div class="impor">
+                    <div class="impor-aksi">
+                        <button type="button" class="impor-tombol utama" onclick="siapkanWaliMassal()">Buat akun otomatis</button>
+                        <button type="button" class="impor-tombol" onclick="formWali()">Buat satu akun</button>
+                    </div>
+                    <div id="waliHasil" class="pk-isi" aria-live="polite"></div>
+                </div>
+                <div class="impor">
+                    <label class="pk-cari">Cari akun<input id="waliCari" oninput="gambarDaftarWali()" placeholder="Nama wali, nomor WA, atau nama anak"></label>
+                    <div id="waliDaftar" class="impor-geser"></div>
+                </div>
             </section>
 
             <section id="page-absensi" class="page-portal hidden">
@@ -2672,19 +2733,19 @@ function terapkanHakMenu() {
 
         if (peran === "Pegawai") {
             boleh = [
-                "dashboard", "siswa", "absensi",
+                "dashboard", "siswa", "perkembangan", "absensi",
                 "grafik", "password", "izin"
             ].includes(menu);
 
         } else if (peran === "Admin_Lembaga") {
             boleh = [
-                "dashboard", "pegawai", "siswa",
+                "dashboard", "pegawai", "siswa", "perkembangan",
                 "absensi", "grafik", "password", "izin"
             ].includes(menu);
 
         } else if (peran === "Admin_Pusat") {
             boleh = [
-                "dashboard", "lembaga", "pegawai", "siswa",
+                "dashboard", "lembaga", "pegawai", "siswa", "perkembangan", "wali",
                 "absensi", "grafik", "laporan-absensi",
                 "akun", "berita", "pengaturan", "password", "izin"
             ].includes(menu);
@@ -2843,6 +2904,11 @@ function bukaMenu(menu) {
     } else if (menu === "siswa") {
         siapkanPanelImpor();
         muatDataMenuSekali("siswa");
+    } else if (menu === "perkembangan") {
+        siapkanPerkembangan();
+    } else if (menu === "wali") {
+        waliHasil("");
+        muatDaftarWali();
     } else if (menu === "absensi") {
         muatAbsensi();
     } else if (menu === "grafik") {
@@ -5708,6 +5774,240 @@ async function batalkanGabung(tombol) {
         await apiPost({ action: "siswa_gabung_batal", id_keputusan: tombol.dataset.id });
         await muatDataMirip();
     } catch (error) { tombol.disabled = false; tampilPesan("Gagal memisahkan", error.message, "error"); }
+}
+
+/* ---------------- PERKEMBANGAN SISWA ---------------- */
+
+function htmlLaporanAnak(nama, lembaga, bulan) {
+    const e = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const tgl = t => new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    const judulBulan = new Date(bulan + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    return `<div class="lap"><h2>${e(nama)}</h2><p class="lap-redup">Laporan ${e(judulBulan)}</p>` + lembaga.map(l => {
+        const h = l.hadir, ada = h.H + h.I + h.S + h.A;
+        return `<section class="lap-unit"><h3>${e(l.lembaga)}</h3><p class="lap-redup">${[l.kelas && "Kelas " + l.kelas, l.tahun, l.status !== "Aktif" && l.status].filter(Boolean).map(e).join(" · ")}</p>
+          <h4>Kehadiran</h4>${ada ? `<p class="lap-hadir"><span><b>${h.H}</b> hadir</span><span><b>${h.I}</b> izin</span><span><b>${h.S}</b> sakit</span><span><b>${h.A}</b> alpa</span></p>${l.tidak_hadir.length ? `<p class="lap-redup">${l.tidak_hadir.map(t => e(tgl(t.tanggal) + " " + t.status.toLowerCase())).join(", ")}</p>` : ""}` : '<p class="lap-redup">Belum ada catatan kehadiran bulan ini.</p>'}
+          <h4>${{ tpq: "Perkembangan mengaji", nilai: "Nilai", madin: "Hafalan", harian: "Catatan perkembangan" }[l.tipe] || "Catatan"}</h4>${l.catatan.length ? `<ul>${l.catatan.map(c => `<li><time>${e(tgl(c.tanggal))}</time><div>${[c.jenis, c.materi, c.capaian].filter(Boolean).length || c.nilai ? `<strong>${e([c.jenis, c.materi, c.capaian].filter(Boolean).join(" · "))}${c.nilai ? `${c.jenis || c.materi || c.capaian ? ": " : ""}${e(c.nilai)}` : ""}</strong>` : ""}${c.catatan ? `<p>${e(c.catatan)}</p>` : ""}<small>${e(c.oleh)}</small></div></li>`).join("")}</ul>` : '<p class="lap-redup">Belum ada catatan bulan ini.</p>'}
+        </section>`;
+    }).join("") + "</div>";
+}
+
+const PK_HASIL = ["Lancar", "Cukup", "Perlu diulang"];
+const PK_ISIAN = {
+    harian: { umum: [["materi", "Bidang", ["Ibadah dan akhlak", "Bahasa", "Motorik", "Sosial dan emosi", "Kreativitas", "Lainnya"]]], siswa: [["catatan", "Catatan perkembangan"]] },
+    tpq: { umum: [], siswa: [["materi", "Jilid atau juz"], ["capaian", "Halaman atau ayat"], ["nilai", "Hasil", PK_HASIL], ["catatan", "Catatan"]] },
+    nilai: { umum: [["jenis", "Jenis penilaian", ["Tugas", "Ulangan harian", "Tengah semester", "Akhir semester"]], ["materi", "Mata pelajaran"]], siswa: [["nilai", "Nilai (0-100)"], ["catatan", "Catatan"]] },
+    madin: { umum: [], siswa: [["materi", "Hafalan"], ["capaian", "Sampai"], ["nilai", "Hasil", PK_HASIL], ["catatan", "Catatan"]] },
+    umum: { umum: [["materi", "Topik"]], siswa: [["catatan", "Catatan"]] }
+};
+let pk = { siswa: [], tipe: "umum", tab: "hadir", urut: 0 };
+
+function pkApi(action, isi) { return apiPost({ action: action, unit: document.getElementById("pkUnit").value, ...isi }); }
+function pkGalat(error) { document.getElementById("pkIsi").innerHTML = '<p class="salah">' + escapeHTML(error.message || error) + "</p>"; }
+function pkInput(nama, label, pilihan, id) {
+    const a = `data-b="${nama}" ${id ? `aria-label="${escapeHTML(label + " " + id)}"` : ""}`;
+    return pilihan ? `<select ${a}>${(id ? [""] : []).concat(pilihan).map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p || "-")}</option>`).join("")}</select>` : `<input ${a} maxlength="${nama === "catatan" ? 1000 : 100}" ${nama === "nilai" ? 'inputmode="decimal"' : ""}>`;
+}
+
+async function siapkanPerkembangan() {
+    const pusat = sesiAnisah.level === "Admin_Pusat", unit = document.getElementById("pkUnit");
+    document.getElementById("pkBlokUnit").classList.toggle("hidden", !pusat);
+    const tanggal = document.getElementById("pkTanggal");
+    tanggal.max = tanggalHariIni();
+    if (!tanggal.value) tanggal.value = tanggalHariIni();
+    unit.innerHTML = "";
+    pk.siswa = [];
+    if (pusat) {
+        try {
+            const m = await apiPost({ action: "pegawai_master_public" });
+            unit.innerHTML = m.data.map(x => `<option>${escapeHTML(x.nama)}</option>`).join("");
+        } catch (error) { return pkGalat(error); }
+    }
+    muatSiswaPerkembangan();
+}
+
+async function muatSiswaPerkembangan() {
+    const kelas = document.getElementById("pkKelas");
+    document.getElementById("pkIsi").innerHTML = "<p>Memuat siswa...</p>";
+    try {
+        const h = await pkApi("perkembangan_siswa");
+        pk.siswa = h.data;
+        pk.tipe = h.tipe;
+        const daftar = [...new Set(h.data.map(s => s.kelas))].sort((a, b) => a.localeCompare(b, "id", { numeric: true }));
+        kelas.innerHTML = daftar.map(k => `<option value="${escapeHTML(k)}">${escapeHTML(k || "Tanpa kelas")}</option>`).join("");
+        gambarPerkembangan();
+    } catch (error) { kelas.innerHTML = ""; pkGalat(error); }
+}
+
+function pilihTabPerkembangan(tab) { pk.tab = tab; gambarPerkembangan(); }
+function pkSiswaKelas() { const k = document.getElementById("pkKelas").value; return pk.siswa.filter(s => s.kelas === k); }
+
+async function gambarPerkembangan() {
+    const isi = document.getElementById("pkIsi"), tanggal = document.getElementById("pkTanggal").value, urut = ++pk.urut;
+    document.querySelectorAll("[data-pk]").forEach(b => { b.classList.toggle("utama", b.dataset.pk === pk.tab); b.setAttribute("aria-pressed", b.dataset.pk === pk.tab); });
+    document.getElementById("pkBlokTanggal").classList.toggle("hidden", !["hadir", "catatan"].includes(pk.tab));
+    const siswa = pkSiswaKelas();
+    if (!siswa.length && pk.tab !== "riwayat") { isi.innerHTML = "<p>Belum ada siswa berstatus Aktif di sini. Masukkan dulu lewat menu Data Siswa.</p>"; return; }
+    try {
+        if (pk.tab === "hadir") {
+            isi.innerHTML = "<p>Memuat kehadiran...</p>";
+            const h = await pkApi("kehadiran_ambil", { tanggal: tanggal, kelas: document.getElementById("pkKelas").value });
+            if (urut !== pk.urut) return;
+            isi.innerHTML = `<p>${h.ada ? "Sudah diisi oleh " + escapeHTML(h.oleh) + ". Anda bisa memperbaikinya." : "Belum diisi. Semua ditandai Hadir, ubah yang tidak hadir."}</p><div class="pk-daftar">${siswa.map(s => `<fieldset data-id="${escapeHTML(s.id)}"><legend>${escapeHTML(s.nama)}</legend>${[["H", "Hadir"], ["I", "Izin"], ["S", "Sakit"], ["A", "Alpa"]].map(([k, l]) => `<label><input type="radio" name="hd-${escapeHTML(s.id)}" value="${k}" ${(h.data[s.id] || "H") === k ? "checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>`).join("")}</div><button type="button" class="impor-tombol utama" onclick="simpanKehadiranSiswa(this)">Simpan kehadiran</button>`;
+        } else if (pk.tab === "catatan") {
+            const f = PK_ISIAN[pk.tipe];
+            isi.innerHTML = `<p>Isi hanya siswa yang ada catatannya. Baris kosong dilewati.</p>${f.umum.length ? `<div class="pk-form" id="pkUmum">${f.umum.map(([n, l, p]) => `<label>${l}${pkInput(n, l, p)}</label>`).join("")}</div>` : ""}<div class="impor-geser pk-tabel"><table><thead><tr><th>Nama</th>${f.siswa.map(x => `<th>${x[1]}</th>`).join("")}</tr></thead><tbody>${siswa.map(s => `<tr data-id="${escapeHTML(s.id)}"><th scope="row">${escapeHTML(s.nama)}</th>${f.siswa.map(([n, l, p]) => `<td data-label="${l}">${pkInput(n, l, p, s.nama)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><button type="button" class="impor-tombol utama" onclick="simpanCatatanSiswa(this)">Simpan catatan</button>`;
+        } else if (pk.tab === "riwayat") {
+            isi.innerHTML = "<p>Memuat riwayat...</p>";
+            const data = (await pkApi("catatan_list")).data;
+            if (urut !== pk.urut) return;
+            isi.innerHTML = data.length ? `<p>50 catatan terbaru. Kalau ada yang salah, hapus lalu isi lagi.</p><div class="impor-geser"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Isi</th><th>Oleh</th><th></th></tr></thead><tbody>${data.map(c => `<tr><td>${escapeHTML(c.tanggal)}</td><td>${escapeHTML(c.nama)}</td><td>${escapeHTML([c.jenis, c.materi, c.capaian, c.nilai, c.catatan].filter(Boolean).join(" · "))}</td><td>${escapeHTML(c.oleh)}</td><td>${c.boleh_hapus ? `<button type="button" class="impor-tombol bahaya" data-id="${escapeHTML(c.id)}" onclick="hapusCatatanSiswa(this)">Hapus</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "<p>Belum ada catatan.</p>";
+        } else {
+            isi.innerHTML = `<div class="pk-form"><label>Siswa<select id="pkSiswa">${siswa.map(s => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.nama)}</option>`).join("")}</select></label><label>Bulan<input id="pkBulan" type="month" value="${tanggalHariIni().slice(0, 7)}"></label></div><div class="impor-aksi"><button type="button" class="impor-tombol utama" onclick="bukaLaporanAnak(this)">Tampilkan</button></div><div id="pkLaporan" class="pk-isi"></div>`;
+        }
+    } catch (error) { if (urut === pk.urut) pkGalat(error); }
+}
+
+async function pkSimpan(tombol, fn) {
+    tombol.disabled = true;
+    try { await fn(); } catch (error) { await tampilPesan("Belum tersimpan", error.message || String(error), "error"); } finally { tombol.disabled = false; }
+}
+
+function simpanKehadiranSiswa(tombol) {
+    return pkSimpan(tombol, async function () {
+        const data = {};
+        document.querySelectorAll("#pkIsi fieldset").forEach(f => { data[f.dataset.id] = f.querySelector("input:checked").value; });
+        const h = await pkApi("kehadiran_simpan", { tanggal: document.getElementById("pkTanggal").value, kelas: document.getElementById("pkKelas").value, data: data });
+        gambarPerkembangan();
+        await tampilPesan("Kehadiran tersimpan", h.jumlah + " siswa.", "success");
+    });
+}
+
+function simpanCatatanSiswa(tombol) {
+    return pkSimpan(tombol, async function () {
+        const umum = {}, data = [];
+        document.querySelectorAll("#pkUmum [data-b]").forEach(x => { umum[x.dataset.b] = x.value.trim(); });
+        document.querySelectorAll("#pkIsi tbody tr").forEach(tr => {
+            const d = {};
+            tr.querySelectorAll("[data-b]").forEach(x => { d[x.dataset.b] = x.value.trim(); });
+            if (Object.values(d).some(Boolean)) data.push({ id: tr.dataset.id, ...umum, ...d });
+        });
+        if (!data.length) throw new Error("Belum ada siswa yang diisi.");
+        const h = await pkApi("catatan_simpan", { tanggal: document.getElementById("pkTanggal").value, data: data });
+        document.querySelectorAll("#pkIsi tbody [data-b]").forEach(x => { x.value = ""; });
+        await tampilPesan("Catatan tersimpan", h.jumlah + " siswa. Wali sudah bisa melihatnya.", "success");
+    });
+}
+
+function hapusCatatanSiswa(tombol) {
+    if (!confirm("Hapus catatan ini? Tidak bisa dikembalikan.")) return;
+    return pkSimpan(tombol, async function () { await pkApi("catatan_hapus", { id: tombol.dataset.id }); await gambarPerkembangan(); });
+}
+
+function bukaLaporanAnak(tombol) {
+    return pkSimpan(tombol, async function () {
+        const bulan = document.getElementById("pkBulan").value;
+        const h = await pkApi("perkembangan_laporan", { id_siswa: document.getElementById("pkSiswa").value, bulan: bulan });
+        document.getElementById("pkLaporan").innerHTML = htmlLaporanAnak(h.nama, h.lembaga, bulan) + '<button type="button" class="impor-tombol" style="margin-top:14px" onclick="cetakIsi(this.previousElementSibling.outerHTML)">Cetak laporan</button>';
+    });
+}
+
+function cetakIsi(html) {
+    const w = window.open("", "_blank");
+    if (!w) return tampilPesan("Jendela cetak diblokir", "Izinkan pop-up untuk website ini, lalu coba lagi.", "warning");
+    w.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Yayasan Anisah Foundation</title><style>body{font-family:Arial,sans-serif;margin:24px}.lap{color:#1c2938}.lap h2{font-size:22px;font-weight:800;margin:0}.lap h3{font-size:17px;font-weight:800;margin:0;color:#203b60}.lap h4{font-size:14px;font-weight:700;margin:16px 0 6px;color:#2a6239}.lap p{margin:0 0 6px;font-size:15px}.lap .lap-redup,.lap small{color:#526173;font-size:14px}.lap-unit{border:1px solid #d5dce5;border-radius:12px;padding:16px;margin-top:14px;background:#fff;break-inside:avoid-page}.lap .lap-hadir{display:flex;flex-wrap:wrap;gap:4px 20px}.lap-hadir b{font-size:20px}.lap ul{list-style:none;margin:0;padding:0}.lap li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4e9ef;font-size:15px;overflow-wrap:anywhere}.lap li:first-child{border-top:0}.lap time{color:#526173;font-size:14px}.lap li p{margin:2px 0;white-space:pre-line}.slip{border:1px dashed #777;padding:14px;margin-bottom:12px;break-inside:avoid;font-size:14px;line-height:1.5}.slip b{font-size:17px}</style></head><body><p><strong>Yayasan Anisah Foundation</strong></p>' + html + "</body></html>");
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 300);
+}
+
+/* ---------------- AKUN WALI MURID ---------------- */
+
+let dataWali = { wali: [], anak: [] };
+let akunWaliBaru = [];
+const waTampil = wa => String(wa).replace(/^62/, "0");
+function waliHasil(html) { document.getElementById("waliHasil").innerHTML = html; }
+
+async function muatDaftarWali() {
+    document.getElementById("waliDaftar").innerHTML = "<p>Memuat akun...</p>";
+    try { dataWali = await apiPost({ action: "wali_list" }); gambarDaftarWali(); }
+    catch (error) { document.getElementById("waliDaftar").innerHTML = '<p class="salah">' + escapeHTML(error.message) + "</p>"; }
+}
+
+function gambarDaftarWali() {
+    const cari = document.getElementById("waliCari").value.toLowerCase().trim(), nama = {};
+    dataWali.anak.forEach(a => { nama[a.id] = a.nama; });
+    const isi = dataWali.wali.filter(w => [w.nama, w.wa, waTampil(w.wa), ...w.anak.map(a => nama[a])].join(" ").toLowerCase().includes(cari));
+    document.getElementById("waliDaftar").innerHTML = isi.length ? `<table><thead><tr><th>Nama wali</th><th>WhatsApp</th><th>Anak</th><th>Status</th><th></th></tr></thead><tbody>${isi.map(w => `<tr><td>${escapeHTML(w.nama)}</td><td>${escapeHTML(waTampil(w.wa))}</td><td>${w.anak.map(a => escapeHTML(nama[a])).join("<br>") || '<span class="salah">Belum terhubung</span>'}</td><td>${escapeHTML(w.status)}${w.belum_ganti ? "<br><small>PIN awal belum diganti</small>" : ""}</td><td><div class="impor-aksi" data-id="${escapeHTML(w.id)}"><button type="button" class="impor-tombol" onclick="formWali(this.parentElement.dataset.id)">Atur anak</button><button type="button" class="impor-tombol" onclick="ubahWali(this,'pin')">PIN baru</button><button type="button" class="impor-tombol" onclick="ubahWali(this,'status')">${w.status === "Aktif" ? "Nonaktifkan" : "Aktifkan"}</button></div></td></tr>`).join("")}</tbody></table>` : "<p>Belum ada akun yang cocok.</p>";
+}
+
+function formWali(id) {
+    const w = dataWali.wali.find(x => x.id === id);
+    waliHasil(`<h3>${w ? "Anak dari " + escapeHTML(w.nama) : "Buat satu akun"}</h3>${w ? "" : `<div class="pk-form"><label>Nama wali<input id="waliNama" maxlength="100"></label><label>Nomor WhatsApp<input id="waliWa" inputmode="tel" placeholder="0812..." onchange="gambarPilihAnak()"></label></div>`}<label class="pk-cari">Cari anak<input id="waliCariAnak" oninput="gambarPilihAnak()" placeholder="Nama anak atau nama ibu"></label><div id="waliPilih" class="pk-pilih"></div><p>Cocokkan nama ibu sebelum menyimpan, supaya wali tidak melihat data anak orang lain.</p><div class="impor-aksi"><button type="button" class="impor-tombol utama" data-id="${escapeHTML(id || "")}" onclick="simpanWali(this)">Simpan</button><button type="button" class="impor-tombol" onclick="waliHasil('')">Batal</button></div>`);
+    document.getElementById("waliPilih")._pilih = new Set(w ? w.anak : []);
+    gambarPilihAnak();
+    document.getElementById("waliHasil").scrollIntoView({ block: "nearest" });
+}
+
+function gambarPilihAnak() {
+    const kotak = document.getElementById("waliPilih"), pilih = kotak._pilih, waEl = document.getElementById("waliWa");
+    let wa = waEl ? waEl.value.replace(/\D/g, "").replace(/^0/, "62").replace(/^8/, "628") : "";
+    const cari = document.getElementById("waliCariAnak").value.toLowerCase().trim();
+    const isi = dataWali.anak.filter(a => pilih.has(a.id) || (cari.length >= 2 && (a.nama + " " + a.ibu).toLowerCase().includes(cari)) || (wa.length > 9 && a.wa.includes(wa))).slice(0, 30);
+    kotak.innerHTML = isi.length ? isi.map(a => `<label><input type="checkbox" value="${escapeHTML(a.id)}" ${pilih.has(a.id) ? "checked" : ""}><span><b>${escapeHTML(a.nama)}</b><br>Ibu: ${escapeHTML(a.ibu || "-")} · ${escapeHTML(a.lembaga.join(", "))}</span></label>`).join("") : "<p>Tulis minimal dua huruf nama anak.</p>";
+    kotak.onchange = e => { e.target.checked ? pilih.add(e.target.value) : pilih.delete(e.target.value); };
+}
+
+function simpanWali(tombol) {
+    return pkSimpan(tombol, async function () {
+        const anak = [...document.getElementById("waliPilih")._pilih], id = tombol.dataset.id;
+        if (!anak.length) throw new Error("Pilih minimal satu anak.");
+        const h = await apiPost(id ? { action: "wali_ubah", ubah: "anak", id: id, anak: anak } : { action: "wali_buat", nama: document.getElementById("waliNama").value, wa: document.getElementById("waliWa").value, anak: anak });
+        if (h.data) tampilPinWali(h.data); else waliHasil("<p>Hubungan anak sudah disimpan.</p>");
+        await muatDaftarWali();
+    });
+}
+
+function ubahWali(tombol, ubah) {
+    if (!confirm(ubah === "pin" ? "Buat PIN baru? PIN lama langsung tidak berlaku. Pastikan identitas wali sudah diperiksa." : "Ubah status akun ini?")) return;
+    return pkSimpan(tombol, async function () {
+        const h = await apiPost({ action: "wali_ubah", ubah: ubah, id: tombol.parentElement.dataset.id });
+        if (h.data) tampilPinWali(h.data);
+        await muatDaftarWali();
+    });
+}
+
+async function siapkanWaliMassal() {
+    waliHasil("<p>Memeriksa data siswa...</p>");
+    try {
+        const h = await apiPost({ action: "wali_massal" });
+        waliHasil(`<h3>Buat akun dari nomor WA di data siswa</h3><p><b>${h.siap}</b> akun siap dibuat untuk <b>${h.anak}</b> anak.</p>${h.manual.length ? `<p>${h.manual.length} anak perlu dihubungkan satu per satu:</p><div class="impor-geser"><table><tbody>${h.manual.map(m => `<tr><td>${escapeHTML(m.nama)}</td><td>${escapeHTML(m.alasan)}</td></tr>`).join("")}</tbody></table></div>` : ""}<div class="impor-aksi">${h.siap ? `<button type="button" class="impor-tombol utama" onclick="simpanWaliMassal(this)">Buat ${Math.min(h.siap, 200)} akun</button>` : ""}<button type="button" class="impor-tombol" onclick="waliHasil('')">Tutup</button></div>`);
+    } catch (error) { waliHasil('<p class="salah">' + escapeHTML(error.message) + "</p>"); }
+}
+
+function simpanWaliMassal(tombol) {
+    return pkSimpan(tombol, async function () {
+        const h = await apiPost({ action: "wali_massal", simpan: true });
+        tampilPinWali(h.data, h.sisa);
+        await muatDaftarWali();
+    });
+}
+
+function pesanWali(a) {
+    return `Assalamu'alaikum, Bapak/Ibu ${a.nama}.\n\nIni akun Portal Wali Murid Yayasan Anisah Foundation${a.anak.length ? " untuk memantau ananda " + a.anak.join(", ") : ""}.\n\nBuka: anisahfoundation.com/wali.html\nNomor WhatsApp: ${waTampil(a.wa)}\nPIN awal: ${a.pin}\n\nPIN wajib diganti saat pertama masuk. Mohon tidak membagikannya kepada orang lain.`;
+}
+
+function tampilPinWali(data, sisa) {
+    akunWaliBaru = data;
+    waliHasil(`<h3>PIN awal: ${data.length} akun</h3><p class="mirip">PIN hanya tampil sekali. Cetak atau salin sekarang sebelum pindah halaman.</p><div class="impor-aksi"><button type="button" class="impor-tombol utama" onclick="cetakSlipWali()">Cetak slip</button></div><div class="impor-geser" style="margin-top:12px"><table><thead><tr><th>Wali</th><th>WhatsApp</th><th>PIN</th><th></th></tr></thead><tbody>${data.map((a, i) => `<tr><td>${escapeHTML(a.nama)}</td><td>${escapeHTML(waTampil(a.wa))}</td><td><b>${escapeHTML(a.pin)}</b></td><td><button type="button" class="impor-tombol" onclick="salinPesanWali(this,${i})">Salin pesan</button></td></tr>`).join("")}</tbody></table></div>${sisa ? `<p>Masih ada ${sisa} akun lagi. Setelah slip ini dicetak, klik Buat akun otomatis lagi.</p>` : ""}`);
+}
+
+async function salinPesanWali(tombol, i) {
+    try { await navigator.clipboard.writeText(pesanWali(akunWaliBaru[i])); tombol.textContent = "Tersalin"; }
+    catch (e) { prompt("Salin pesan ini:", pesanWali(akunWaliBaru[i])); }
+}
+
+function cetakSlipWali() {
+    cetakIsi(akunWaliBaru.map(a => `<div class="slip">Portal Wali Murid<br>Nama: ${escapeHTML(a.nama)}${a.anak.length ? "<br>Anak: " + escapeHTML(a.anak.join(", ")) : ""}<br>Buka: anisahfoundation.com/wali.html<br>Nomor WhatsApp: ${escapeHTML(waTampil(a.wa))}<br>PIN awal: <b>${escapeHTML(a.pin)}</b><br>PIN wajib diganti saat pertama masuk. Jangan dibagikan.</div>`).join(""));
 }
 </script>
 
