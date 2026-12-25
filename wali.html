@@ -18,7 +18,7 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .gerbang{min-height:100vh;background:#22613a;padding:36px 16px}.gerbang form{background:#fff;border-radius:20px;padding:26px 22px;max-width:410px;margin:auto}
 .gerbang img{display:block;width:150px;height:150px;object-fit:contain;margin:0 auto 6px}.gerbang h1{font-size:23px;text-align:center}.gerbang h1+p{text-align:center;margin:4px 0 14px}
 label{display:block;font-weight:600;font-size:15px;margin:12px 0}input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:10px 14px;font-weight:400;border:1px solid #8796a8;border-radius:12px;background:#fff}
-.utama{width:100%;min-height:50px;border:0;border-radius:12px;background:#22613a;color:#fff;font-weight:700;margin-top:8px;cursor:pointer}.utama:disabled{opacity:.6}.polos{width:100%;min-height:44px;border:0;background:none;color:#22613a;font-weight:700;cursor:pointer;margin-top:6px}
+.utama{width:100%;min-height:50px;border:0;border-radius:12px;background:#22613a;color:#fff;font-weight:700;margin-top:8px;cursor:pointer}.utama:disabled{opacity:.6}.polos{width:100%;min-height:44px;border:0;background:none;color:#22613a;font-weight:700;cursor:pointer;margin-top:6px}a.polos{display:grid;place-items:center;text-decoration:none}
 /* aplikasi */
 #aplikasi{padding-bottom:104px}.atas{background:#22613a;color:#fff;padding:20px 0 74px}.atas .lebar{display:flex;align-items:center;gap:14px}
 .huruf{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;color:#22613a;font-weight:800;font-size:21px;flex-shrink:0}
@@ -57,7 +57,8 @@ label{display:block;font-weight:600;font-size:15px;margin:12px 0}input,select{di
   <label>Nomor WhatsApp<input id="wa" type="tel" autocomplete="username" required placeholder="0812..."></label>
   <label>PIN 6 angka<input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
   <button class="utama">Masuk</button><p class="salah" role="alert"></p>
-  <p class="redup" style="margin-top:12px">Belum punya akun atau lupa PIN? Hubungi admin lembaga ananda.</p></form>
+  <p class="redup" style="margin-top:12px">Belum punya akun atau lupa PIN? Hubungi admin lembaga ananda.</p>
+  <a class="polos" href="./">Kembali ke website</a></form>
  <form id="fPin" hidden><h1>Buat PIN baru</h1><p class="redup">Pilih 6 angka yang sulit ditebak. Jangan memakai tanggal lahir.</p>
   <label>PIN sekarang<input id="pinLama" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
   <label>PIN baru<input id="pinBaru" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
@@ -179,7 +180,7 @@ $("layar").onclick = e => {
   const t = e.target.closest("[data-anak],[data-buka],[data-aksi]"); if (!t) return;
   if (t.dataset.anak) { pilih = +t.dataset.anak; gambar(); }
   else if (t.dataset.buka) { pilih = +t.dataset.buka; location.hash = "laporan"; }
-  else if (t.dataset.aksi === "keluar") { if (confirm("Keluar dari akun?")) { kirim("wali_keluar").catch(() => {}); keluar(); } }
+  else if (t.dataset.aksi === "keluar") { if (confirm("Keluar dari akun?")) { navigator.sendBeacon(SERVER, JSON.stringify({ action: "wali_keluar", token })); keluar(); location.replace("./"); } }
   else if (t.dataset.aksi === "pin") tampil("fPin");
   else if (t.dataset.aksi === "cetak") window.print();
   else muat();
