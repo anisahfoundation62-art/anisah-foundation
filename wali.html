@@ -59,8 +59,18 @@ label{display:block;font-weight:600;font-size:15px;margin:12px 0}input,select{di
   <label>Nomor WhatsApp<input id="wa" type="tel" autocomplete="username" required placeholder="0812..."></label>
   <label>PIN 6 angka<input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
   <button class="utama">Masuk</button><p class="salah" role="alert"></p>
-  <p class="redup" style="margin-top:12px">Belum punya akun atau lupa PIN? Hubungi admin lembaga ananda.</p>
+  <button type="button" id="keDaftar" class="polos">Belum punya akun? Daftar</button>
+  <p class="redup" style="margin-top:6px;text-align:center">Lupa PIN? Hubungi admin lembaga ananda.</p>
   <a class="polos" href="./">Kembali ke website</a></form>
+ <form id="fDaftar" hidden><h1>Daftar akun wali</h1><p class="redup">Isi sesuai data ananda di sekolah. Cukup satu anak, kakak dan adiknya ikut terhubung.</p>
+  <label>Kode pendaftaran dari guru<input id="dKode" autocomplete="off" autocapitalize="characters" maxlength="12" required></label>
+  <label>Nama lengkap anak<input id="dAnak" maxlength="100" required></label>
+  <label>Tanggal lahir anak<input id="dLahir" type="date" required></label>
+  <label>Nama ibu sesuai KK<input id="dIbu" maxlength="100" required></label>
+  <label>Nomor WhatsApp yang terdaftar di sekolah<input id="dWa" type="tel" autocomplete="username" placeholder="0812..." required></label>
+  <label>Buat PIN 6 angka<input id="dPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+  <label>Ulangi PIN<input id="dUlang" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
+  <button class="utama">Daftar</button><p class="salah" role="alert"></p><button type="button" id="keMasuk" class="polos">Sudah punya akun? Masuk</button></form>
  <form id="fPin" hidden><h1>Buat PIN baru</h1><p class="redup">Pilih 6 angka yang sulit ditebak. Jangan memakai tanggal lahir.</p>
   <label>PIN sekarang<input id="pinLama" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
   <label>PIN baru<input id="pinBaru" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></label>
@@ -116,7 +126,7 @@ async function kirim(action, isi) {
   if (h.status !== "sukses") throw new Error(h.pesan || "Permintaan gagal.");
   return h;
 }
-function tampil(id) { $("gerbang").hidden = id === "aplikasi"; $("aplikasi").hidden = id !== "aplikasi"; $("fMasuk").hidden = id !== "fMasuk"; $("fPin").hidden = id !== "fPin"; $("batalPin").hidden = !data; window.scrollTo(0, 0); }
+function tampil(id) { $("gerbang").hidden = id === "aplikasi"; $("aplikasi").hidden = id !== "aplikasi"; $("fMasuk").hidden = id !== "fMasuk"; $("fPin").hidden = id !== "fPin"; $("fDaftar").hidden = id !== "fDaftar"; $("batalPin").hidden = !data; window.scrollTo(0, 0); }
 function keluar(pesan) { ingat(""); data = null; uang = null; pilih = 0; urut++; bulan = bulanIni(); $("layar").innerHTML = ""; history.replaceState(null, "", location.pathname); tampil("fMasuk"); $("fMasuk").querySelector(".salah").textContent = pesan || ""; }
 function formulir(id, fn) {
   $(id).onsubmit = async e => {
@@ -125,6 +135,14 @@ function formulir(id, fn) {
   };
 }
 formulir("fMasuk", async () => { const h = await kirim("wali_login", { wa: $("wa").value, pin: $("pin").value }); ingat(h.token); if (h.wajib_ganti) tampil("fPin"); else await muat(); });
+formulir("fDaftar", async () => {
+  if ($("dPin").value !== $("dUlang").value) throw new Error("PIN tidak sama. Ketik ulang.");
+  const h = await kirim("wali_daftar", { kode: $("dKode").value, nama_anak: $("dAnak").value, tanggal_lahir: $("dLahir").value, nama_ibu: $("dIbu").value, wa: $("dWa").value, pin: $("dPin").value });
+  ingat(h.token); history.replaceState(null, "", location.pathname); await muat();
+});
+$("keDaftar").onclick = () => tampil("fDaftar");
+$("keMasuk").onclick = () => tampil("fMasuk");
+function bukaDaftar() { if (token || !/^#daftar/.test(location.hash)) return; $("dKode").value = decodeURIComponent(location.hash.slice(8)); tampil("fDaftar"); }
 formulir("fPin", async () => {
   if ($("pinBaru").value !== $("pinUlang").value) throw new Error("PIN baru tidak sama. Ketik ulang.");
   await kirim("wali_ganti_pin", { pin_lama: $("pinLama").value, pin_baru: $("pinBaru").value }); await muat();
@@ -224,7 +242,7 @@ function gambar() {
   if (hal === "berita" && berita === null) kirim("berita_public").then(h => { berita = (h.data || []).filter(b => /^https?:\/\//i.test(b.url)); }).catch(() => { berita = []; }).then(() => { if (location.hash === "#berita") gambar(); });
   if (hal === "akun" && !telepon) kirim("get_pengaturan").then(h => { telepon = String(h.data.telepon || "").replace(/\D/g, "").replace(/^0/, "62"); if (telepon && location.hash === "#akun") gambar(); }).catch(() => {});
 }
-window.onhashchange = () => { if (location.hash === "#uang" && !gambar.uang && dari !== "#kuitansi") uang = null; dari = location.hash; if (!$("aplikasi").hidden) { gambar(); window.scrollTo(0, 0); } };
+window.onhashchange = () => { bukaDaftar(); if (location.hash === "#uang" && !gambar.uang && dari !== "#kuitansi") uang = null; dari = location.hash; if (!$("aplikasi").hidden) { gambar(); window.scrollTo(0, 0); } };
 $("layar").onclick = e => {
   const t = e.target.closest("[data-anak],[data-buka],[data-aksi],[data-kwt]"); if (!t) return;
   if (t.dataset.anak) { pilih = +t.dataset.anak; gambar(); }
@@ -239,7 +257,7 @@ $("layar").onclick = e => {
 };
 $("layar").onchange = e => { if (e.target.closest(".tagih") && $("uJumlah")) { const p = [...document.querySelectorAll(".tagih input:checked")].map(x => x.value); $("uJumlah").value = uang.tagihan.filter(t => p.includes(t.id)).reduce((n, t) => n + t.sisa, 0); } if (e.target.id === "bulan") { bulan = e.target.value; muat(); } };
 try { token = sessionStorage.getItem("wali") || ""; } catch (e) {}
-if (token) muat();
+if (token) muat(); else bukaDaftar();
 </script>
 </body>
 </html>

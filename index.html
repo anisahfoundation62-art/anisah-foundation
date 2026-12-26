@@ -1590,9 +1590,11 @@
                 <div class="mb-6"><h2 class="text-2xl font-black">Akun Wali Murid</h2><p class="text-sm text-slate-500 mt-1">Satu akun untuk semua anak dalam satu keluarga.</p></div>
                 <div class="impor">
                     <div class="impor-aksi">
-                        <button type="button" class="impor-tombol utama" onclick="siapkanWaliMassal()">Buat akun otomatis</button>
+                        <button type="button" class="impor-tombol utama" onclick="bukaKodeWali()">Wali daftar sendiri</button>
+                        <button type="button" class="impor-tombol" onclick="siapkanWaliMassal()">Buat akun otomatis</button>
                         <button type="button" class="impor-tombol" onclick="formWali()">Buat satu akun</button>
                     </div>
+                    <p id="waliKemajuan" style="margin-top:14px"></p>
                     <div id="waliHasil" class="pk-isi" aria-live="polite"></div>
                 </div>
                 <div class="impor">
@@ -2753,7 +2755,7 @@ function terapkanHakMenu() {
 
         } else if (peran === "Admin_Lembaga") {
             boleh = [
-                "dashboard", "pegawai", "siswa", "perkembangan",
+                "dashboard", "pegawai", "siswa", "perkembangan", "wali",
                 "absensi", "grafik", "password", "izin"
             ].includes(menu);
 
@@ -5953,10 +5955,12 @@ async function muatDaftarWali() {
 }
 
 function gambarDaftarWali() {
+    const aktif = dataWali.anak.filter(a => a.aktif), belum = aktif.filter(a => !a.punya_akun);
+    document.getElementById("waliKemajuan").innerHTML = `<b>${aktif.length - belum.length}</b> dari <b>${aktif.length}</b> anak aktif sudah punya akun wali.`;
     const cari = document.getElementById("waliCari").value.toLowerCase().trim(), nama = {};
     dataWali.anak.forEach(a => { nama[a.id] = a.nama; });
     const isi = dataWali.wali.filter(w => [w.nama, w.wa, waTampil(w.wa), ...w.anak.map(a => nama[a])].join(" ").toLowerCase().includes(cari));
-    document.getElementById("waliDaftar").innerHTML = isi.length ? `<table><thead><tr><th>Nama wali</th><th>WhatsApp</th><th>Anak</th><th>Status</th><th></th></tr></thead><tbody>${isi.map(w => `<tr><td>${escapeHTML(w.nama)}</td><td>${escapeHTML(waTampil(w.wa))}</td><td>${w.anak.map(a => escapeHTML(nama[a])).join("<br>") || '<span class="salah">Belum terhubung</span>'}</td><td>${escapeHTML(w.status)}${w.belum_ganti ? "<br><small>PIN awal belum diganti</small>" : ""}</td><td><div class="impor-aksi" data-id="${escapeHTML(w.id)}"><button type="button" class="impor-tombol" onclick="formWali(this.parentElement.dataset.id)">Atur anak</button><button type="button" class="impor-tombol" onclick="ubahWali(this,'pin')">PIN baru</button><button type="button" class="impor-tombol" onclick="ubahWali(this,'status')">${w.status === "Aktif" ? "Nonaktifkan" : "Aktifkan"}</button></div></td></tr>`).join("")}</tbody></table>` : "<p>Belum ada akun yang cocok.</p>";
+    document.getElementById("waliDaftar").innerHTML = isi.length ? `<table><thead><tr><th>Nama wali</th><th>WhatsApp</th><th>Anak</th><th>Status</th><th></th></tr></thead><tbody>${isi.map(w => `<tr><td>${escapeHTML(w.nama)}</td><td>${escapeHTML(waTampil(w.wa))}</td><td>${w.anak.map(a => escapeHTML(nama[a])).join("<br>") || '<span class="salah">Belum terhubung</span>'}</td><td>${escapeHTML(w.status)}${w.belum_ganti ? "<br><small>PIN awal belum diganti</small>" : ""}</td><td><div class="impor-aksi" data-id="${escapeHTML(w.id)}"><button type="button" class="impor-tombol" onclick="formWali(this.parentElement.dataset.id)">Atur anak</button><button type="button" class="impor-tombol" onclick="ubahWali(this,'pin')">PIN baru</button>${sesiAnisah.level === "Admin_Pusat" ? `<button type="button" class="impor-tombol" onclick="ubahWali(this,'status')">${w.status === "Aktif" ? "Nonaktifkan" : "Aktifkan"}</button>` : ""}</div></td></tr>`).join("")}</tbody></table>` : "<p>Belum ada akun yang cocok.</p>";
 }
 
 function formWali(id) {
@@ -5999,14 +6003,14 @@ async function siapkanWaliMassal() {
     waliHasil("<p>Memeriksa data siswa...</p>");
     try {
         const h = await apiPost({ action: "wali_massal" });
-        waliHasil(`<h3>Buat akun dari nomor WA di data siswa</h3><p><b>${h.siap}</b> akun siap dibuat untuk <b>${h.anak}</b> anak.</p>${h.manual.length ? `<p>${h.manual.length} anak perlu dihubungkan satu per satu:</p><div class="impor-geser"><table><tbody>${h.manual.map(m => `<tr><td>${escapeHTML(m.nama)}</td><td>${escapeHTML(m.alasan)}</td></tr>`).join("")}</tbody></table></div>` : ""}<div class="impor-aksi">${h.siap ? `<button type="button" class="impor-tombol utama" onclick="simpanWaliMassal(this)">Buat ${Math.min(h.siap, 200)} akun</button>` : ""}<button type="button" class="impor-tombol" onclick="waliHasil('')">Tutup</button></div>`);
+        waliHasil(`<h3>Buat akun dari nomor WA di data siswa</h3><p><b>${h.siap}</b> akun siap dibuat untuk <b>${h.anak}</b> anak.</p>${h.sambung ? `<p><b>${h.sambung}</b> anak akan dihubungkan ke akun keluarganya yang sudah ada.</p>` : ""}${h.manual.length ? `<p>${h.manual.length} anak perlu dihubungkan satu per satu:</p><div class="impor-geser"><table><tbody>${h.manual.map(m => `<tr><td>${escapeHTML(m.nama)}</td><td>${escapeHTML(m.alasan)}</td></tr>`).join("")}</tbody></table></div>` : ""}<div class="impor-aksi">${h.siap || h.sambung ? `<button type="button" class="impor-tombol utama" onclick="simpanWaliMassal(this)">${h.siap ? "Buat " + Math.min(h.siap, 200) + " akun" : "Hubungkan sekarang"}</button>` : ""}<button type="button" class="impor-tombol" onclick="waliHasil('')">Tutup</button></div>`);
     } catch (error) { waliHasil('<p class="salah">' + escapeHTML(error.message) + "</p>"); }
 }
 
 function simpanWaliMassal(tombol) {
     return pkSimpan(tombol, async function () {
         const h = await apiPost({ action: "wali_massal", simpan: true });
-        tampilPinWali(h.data, h.sisa);
+        if (h.data.length) tampilPinWali(h.data, h.sisa); else waliHasil(`<p><b>${h.sambung}</b> anak sudah dihubungkan ke akun keluarganya. PIN wali tidak berubah.</p>`);
         await muatDaftarWali();
     });
 }
@@ -6017,7 +6021,7 @@ function pesanWali(a) {
 
 function tampilPinWali(data, sisa) {
     akunWaliBaru = data;
-    waliHasil(`<h3>PIN awal: ${data.length} akun</h3><p class="mirip">PIN hanya tampil sekali. Cetak atau salin sekarang sebelum pindah halaman.</p><div class="impor-aksi"><button type="button" class="impor-tombol utama" onclick="cetakSlipWali()">Cetak slip</button></div><div class="impor-geser" style="margin-top:12px"><table><thead><tr><th>Wali</th><th>WhatsApp</th><th>PIN</th><th></th></tr></thead><tbody>${data.map((a, i) => `<tr><td>${escapeHTML(a.nama)}</td><td>${escapeHTML(waTampil(a.wa))}</td><td><b>${escapeHTML(a.pin)}</b></td><td><button type="button" class="impor-tombol" onclick="salinPesanWali(this,${i})">Salin pesan</button></td></tr>`).join("")}</tbody></table></div>${sisa ? `<p>Masih ada ${sisa} akun lagi. Setelah slip ini dicetak, klik Buat akun otomatis lagi.</p>` : ""}`);
+    waliHasil(`<h3>PIN awal: ${data.length} akun</h3><p class="mirip">PIN hanya tampil sekali. Cetak atau salin sekarang sebelum pindah halaman.</p><div class="impor-aksi"><button type="button" class="impor-tombol utama" onclick="cetakSlipWali()">Cetak slip</button></div><div class="impor-geser" style="margin-top:12px"><table><thead><tr><th>Wali</th><th>WhatsApp</th><th>PIN</th><th></th></tr></thead><tbody>${data.map((a, i) => `<tr><td>${escapeHTML(a.nama)}</td><td>${escapeHTML(waTampil(a.wa))}</td><td><b>${escapeHTML(a.pin)}</b></td><td><div class="impor-aksi"><a class="impor-tombol utama" href="${escapeHTML(kuWa(a.wa, pesanWali(a)))}" target="_blank" rel="noopener noreferrer" onclick="this.classList.remove('utama');this.textContent='Kirim ulang'">Kirim WA</a><button type="button" class="impor-tombol" onclick="salinPesanWali(this,${i})">Salin pesan</button></div></td></tr>`).join("")}</tbody></table></div>${sisa ? `<p>Masih ada ${sisa} akun lagi. Setelah slip ini dicetak, klik Buat akun otomatis lagi.</p>` : ""}`);
 }
 
 async function salinPesanWali(tombol, i) {
@@ -6027,6 +6031,34 @@ async function salinPesanWali(tombol, i) {
 
 function cetakSlipWali() {
     cetakIsi(akunWaliBaru.map(a => `<div class="slip">Portal Wali Murid<br>Nama: ${escapeHTML(a.nama)}${a.anak.length ? "<br>Anak: " + escapeHTML(a.anak.join(", ")) : ""}<br>Buka: anisahfoundation.com/wali.html<br>Nomor WhatsApp: ${escapeHTML(waTampil(a.wa))}<br>PIN awal: <b>${escapeHTML(a.pin)}</b><br>PIN wajib diganti saat pertama masuk. Jangan dibagikan.</div>`).join(""));
+}
+
+let kodeWali = { kelas: {}, data: [] };
+async function bukaKodeWali() {
+    waliHasil("<p>Memuat kode...</p>");
+    try { kodeWali = await apiPost({ action: "kode_wali_list" }); gambarKodeWali(); }
+    catch (error) { waliHasil('<p class="salah">' + escapeHTML(error.message) + "</p>"); }
+}
+function pesanKode(k) {
+    return `Assalamu'alaikum, Bapak/Ibu wali murid ${k.lembaga}${k.kelas !== "*" ? " " + k.kelas : ""}.\n\nSekarang perkembangan dan tagihan ananda bisa dilihat lewat HP. Silakan daftar sendiri:\n\n1. Buka anisahfoundation.com/wali.html#daftar-${k.kode}\n2. Isi nama anak, tanggal lahir, dan nama ibu sesuai KK.\n3. Gunakan nomor WhatsApp yang terdaftar di sekolah.\n4. Buat PIN 6 angka. Jangan bagikan PIN kepada siapa pun.\n\nKode pendaftaran: ${k.kode}\nBerlaku sampai ${kuTgl(k.sampai)}.\n\nMohon tidak meneruskan pesan ini ke luar grup. Kalau ada kendala, silakan hubungi admin lembaga. Terima kasih.`;
+}
+function gambarKodeWali() {
+    const unit = Object.keys(kodeWali.kelas).sort();
+    if (!unit.length) return waliHasil("<p>Belum ada siswa aktif. Unggah data siswa dulu.</p>");
+    waliHasil(`<h3>Wali daftar sendiri</h3><p>Buat satu kode, lalu kirim ke grup WA kelas. Wali mendaftar sendiri dan akunnya langsung aktif jika datanya cocok.</p><div class="pk-form"><label class="${unit.length > 1 ? "" : "hidden"}">Lembaga<select id="kwUnit" onchange="kwKelas()">${unit.map(x => `<option>${escapeHTML(x)}</option>`).join("")}</select></label><label>Untuk kelas<select id="kwKelas"></select></label></div><button type="button" class="impor-tombol utama" onclick="buatKodeWali(this)">Buat kode</button>${kodeWali.data.length ? `<h3 style="margin-top:22px">Kode yang masih berlaku</h3><div class="impor-geser"><table><tbody>${kodeWali.data.map((k, i) => `<tr><td><b>${escapeHTML(k.kode)}</b></td><td>${escapeHTML(k.lembaga)}<br><small>${escapeHTML(k.kelas === "*" ? "Semua kelas" : k.kelas || "Tanpa kelas")}</small></td><td>Sampai ${escapeHTML(kuTgl(k.sampai))}</td><td><div class="impor-aksi"><a class="impor-tombol utama" href="${escapeHTML("https://wa.me/?text=" + encodeURIComponent(pesanKode(k)))}" target="_blank" rel="noopener noreferrer">Kirim ke grup WA</a><button type="button" class="impor-tombol" onclick="salinKodeWali(this,${i})">Salin pesan</button><button type="button" class="impor-tombol bahaya" onclick="tutupKodeWali(this,${i})">Tutup</button></div></td></tr>`).join("")}</tbody></table></div>` : ""}`);
+    kwKelas();
+}
+function kwKelas() { const d = (kodeWali.kelas[document.getElementById("kwUnit").value] || []).slice().sort((a, b) => a.localeCompare(b, "id", { numeric: true })); document.getElementById("kwKelas").innerHTML = '<option value="*">Semua kelas</option>' + d.map(k => `<option value="${escapeHTML(k)}">${escapeHTML(k || "Tanpa kelas")}</option>`).join(""); }
+function buatKodeWali(tombol) {
+    return pkSimpan(tombol, async function () { await apiPost({ action: "kode_wali_buat", unit: document.getElementById("kwUnit").value, kelas: document.getElementById("kwKelas").value }); await bukaKodeWali(); });
+}
+function tutupKodeWali(tombol, i) {
+    if (!confirm("Tutup kode ini? Wali yang belum mendaftar tidak bisa memakainya lagi.")) return;
+    return pkSimpan(tombol, async function () { await apiPost({ action: "kode_wali_tutup", kode: kodeWali.data[i].kode }); await bukaKodeWali(); });
+}
+async function salinKodeWali(tombol, i) {
+    try { await navigator.clipboard.writeText(pesanKode(kodeWali.data[i])); tombol.textContent = "Tersalin"; }
+    catch (e) { prompt("Salin pesan ini:", pesanKode(kodeWali.data[i])); }
 }
 
 /* ---------------- KEUANGAN ---------------- */
