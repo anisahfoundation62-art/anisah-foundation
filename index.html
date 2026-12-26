@@ -1440,6 +1440,9 @@
                 <button onclick="bukaMenu('keuangan')" data-menu="keuangan" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
                     <i class="fas fa-wallet w-6 text-indigo-600"></i>Keuangan
                 </button>
+                <a href="https://script.google.com/macros/s/AKfycbyqNnMWEl-9fsaTLon1EoylybpnaDswB5n6Wq6IGJLo44KtmSDQmabkjYFNK5oYP9Xe/exec" target="_blank" rel="noopener noreferrer" data-menu="konten" class="hidden block w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
+                    <i class="fas fa-photo-film w-6 text-indigo-600"></i>Konten Media Sosial
+                </a>
                 
                 <button onclick="bukaMenu('absensi')" data-menu="absensi" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
                     <i class="fas fa-calendar-check w-6 text-indigo-600"></i>Absensi Pegawai
@@ -2764,7 +2767,7 @@ function terapkanHakMenu() {
 
         } else if (peran === "Admin_Pusat") {
             boleh = [
-                "dashboard", "lembaga", "pegawai", "siswa", "perkembangan", "wali", "keuangan",
+                "dashboard", "lembaga", "pegawai", "siswa", "perkembangan", "wali", "keuangan", "konten",
                 "absensi", "grafik", "laporan-absensi",
                 "akun", "berita", "pengaturan", "password", "izin"
             ].includes(menu);
