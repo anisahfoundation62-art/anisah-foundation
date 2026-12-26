@@ -905,7 +905,7 @@
       .lap ul{list-style:none;margin:0;padding:0}.lap li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4e9ef;font-size:15px;overflow-wrap:anywhere}.lap li:first-child{border-top:0}
       .lap time{color:#526173;font-size:14px}.lap li p{margin:2px 0;white-space:pre-line}
       .hero-media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero-media>div{height:170px}.hero-media>.hero-video{grid-column:1/-1;height:auto;aspect-ratio:16/9;position:relative;border-radius:16px;overflow:hidden;background:#0c2a20;box-shadow:0 20px 40px rgba(15,40,30,.28)}
-      .hero-video video{display:block;width:100%;height:100%;object-fit:cover}.hero-video button{position:absolute;left:14px;bottom:14px;width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:#fff!important;color:#17492b!important;opacity:0;pointer-events:none;transition:opacity .3s}.hero-video.selesai button{opacity:1;pointer-events:auto}
+      .hero-video video{display:block;width:100%;height:100%;object-fit:cover}.hero-video button{position:absolute;left:14px;bottom:14px;width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:#fff!important;color:#17492b!important;opacity:.85}.hero-video button:hover,.hero-video button:focus-visible{opacity:1}
       @media(max-width:1100px){.hero-media .w-8{display:none}.hero-media h3{font-size:12px!important}.hero-media>div>div:last-child{padding:10px!important}}@media(max-width:640px){.hero-media{gap:8px}.hero-media>div{height:120px}}
       .impor-pasang table{margin-bottom:12px}.impor-pasang .beda{background:#fef3c7}
     </style>
@@ -995,7 +995,7 @@
                     </div>
                 </div>
                 <div class="hero-media">
-                    <div class="hero-video"><video id="videoLogo" src="video-logo.mp4" poster="video-logo.jpg" muted playsinline preload="metadata" width="960" height="540" aria-label="Animasi logo Anisah Foundation"></video><button type="button" id="ulangVideo" aria-label="Putar ulang video" title="Putar ulang"><i class="fas fa-redo" aria-hidden="true"></i></button></div>
+                    <div class="hero-video"><video id="videoLogo" src="video-logo.mp4" poster="video-logo.jpg" autoplay muted playsinline preload="auto" width="960" height="540" aria-label="Animasi logo Anisah Foundation"></video><button type="button" id="ulangVideo" aria-label="Hentikan video"><i class="fas fa-pause" aria-hidden="true"></i></button></div>
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl group border border-white/10 cursor-pointer">
                         <img src="https://drive.google.com/thumbnail?id=1-zoJ6Xe7NcFah_LHNV1zL6CUIIrn2Ojk&sz=w1000" alt="Belajar" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-indigo-950 via-indigo-950/30 to-transparent opacity-90"></div>
@@ -6284,15 +6284,24 @@ function kuSimpanBendahara(tombol) {
 
 /* ---------------- VIDEO LOGO DI BERANDA ---------------- */
 (function () {
-    const v = document.getElementById("videoLogo"), kotak = v.parentElement;
-    const selesai = () => kotak.classList.add("selesai");
-    const putar = () => { kotak.classList.remove("selesai"); v.currentTime = 0; v.play().catch(selesai); };
-    v.addEventListener("ended", selesai);
-    document.getElementById("ulangVideo").addEventListener("click", putar);
-    // Diputar sekali saat terlihat. Pengguna yang mengurangi animasi cukup melihat gambar logonya.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return selesai();
-    const amati = new IntersectionObserver(e => { if (e[0].isIntersecting) { amati.disconnect(); putar(); } }, { threshold: 0.4 });
-    amati.observe(v);
+    const v = document.getElementById("videoLogo"), tombol = document.getElementById("ulangVideo");
+    let mau = !matchMedia("(prefers-reduced-motion: reduce)").matches, tampak = true, jeda;
+    const tanda = () => { tombol.innerHTML = `<i class="fas fa-${mau ? "pause" : "play"}" aria-hidden="true"></i>`; tombol.setAttribute("aria-label", mau ? "Hentikan video" : "Putar video"); };
+    const atur = () => {
+        clearTimeout(jeda);
+        if (!mau || !tampak) return v.pause();
+        // Logo lengkap ditahan 4 detik sebelum video mengulang.
+        if (v.ended) jeda = setTimeout(() => { v.currentTime = 0; v.play().catch(() => {}); }, 4000);
+        else v.play().catch(() => {});
+    };
+    v.muted = true;
+    v.addEventListener("ended", atur);
+    v.addEventListener("canplay", () => { if (v.paused && !v.ended) atur(); });
+    tombol.addEventListener("click", () => { mau = !mau; if (mau && v.ended) v.currentTime = 0; tanda(); atur(); });
+    // Berhenti saat tidak terlihat supaya hemat baterai.
+    if ("IntersectionObserver" in window) new IntersectionObserver(e => { tampak = e[e.length - 1].isIntersecting; atur(); }).observe(v);
+    tanda();
+    atur();
 })();
 </script>
 
