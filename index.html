@@ -904,6 +904,9 @@
       .lap .lap-hadir{display:flex;flex-wrap:wrap;gap:4px 20px}.lap-hadir b{font-size:20px}
       .lap ul{list-style:none;margin:0;padding:0}.lap li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e4e9ef;font-size:15px;overflow-wrap:anywhere}.lap li:first-child{border-top:0}
       .lap time{color:#526173;font-size:14px}.lap li p{margin:2px 0;white-space:pre-line}
+      .hero-media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hero-media>div{height:170px}.hero-media>.hero-video{grid-column:1/-1;height:auto;aspect-ratio:16/9;position:relative;border-radius:16px;overflow:hidden;background:#0c2a20;box-shadow:0 20px 40px rgba(15,40,30,.28)}
+      .hero-video video{display:block;width:100%;height:100%;object-fit:cover}.hero-video button{position:absolute;left:14px;bottom:14px;width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:#fff!important;color:#17492b!important;opacity:0;pointer-events:none;transition:opacity .3s}.hero-video.selesai button{opacity:1;pointer-events:auto}
+      @media(max-width:1100px){.hero-media .w-8{display:none}.hero-media h3{font-size:12px!important}.hero-media>div>div:last-child{padding:10px!important}}@media(max-width:640px){.hero-media{gap:8px}.hero-media>div{height:120px}}
       .impor-pasang table{margin-bottom:12px}.impor-pasang .beda{background:#fef3c7}
     </style>
 </head>
@@ -991,11 +994,12 @@
                         <button onclick="navigasiLayar('spmb')" class="bg-amber-500 text-indigo-950 font-extrabold px-8 py-3.5 rounded-xl hover:bg-amber-400 transition shadow-xl"><i class="fas fa-search mr-2"></i>LIHAT INFO SPMB &amp; PENDAFTARAN</button>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 grid-rows-2 gap-4 h-[400px] lg:h-[450px]">
-                    <div class="relative row-span-2 rounded-2xl overflow-hidden shadow-2xl group border border-white/10 cursor-pointer">
+                <div class="hero-media">
+                    <div class="hero-video"><video id="videoLogo" src="video-logo.mp4" poster="video-logo.jpg" muted playsinline preload="metadata" width="960" height="540" aria-label="Animasi logo Anisah Foundation"></video><button type="button" id="ulangVideo" aria-label="Putar ulang video" title="Putar ulang"><i class="fas fa-redo" aria-hidden="true"></i></button></div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl group border border-white/10 cursor-pointer">
                         <img src="https://drive.google.com/thumbnail?id=1-zoJ6Xe7NcFah_LHNV1zL6CUIIrn2Ojk&sz=w1000" alt="Belajar" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-indigo-950 via-indigo-950/30 to-transparent opacity-90"></div>
-                        <div class="absolute bottom-0 left-0 p-6 w-full"><span class="bg-amber-500 text-indigo-950 text-[10px] font-black px-3 py-1 rounded-full mb-3 inline-block uppercase tracking-wider shadow-lg">Interaktif</span><h3 class="font-bold text-white text-xl leading-tight">Suasana Belajar Kondusif &amp; Inspiratif</h3></div>
+                        <div class="absolute bottom-0 left-0 p-4 w-full"><h3 class="font-bold text-white text-sm leading-tight">Suasana Belajar Kondusif &amp; Inspiratif</h3></div>
                     </div>
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl group border border-white/10 cursor-pointer">
                         <img src="https://drive.google.com/thumbnail?id=1cBNKcCI-haW68kmi6mZD-DgW6QFPQDCw&sz=w1000" alt="Fasilitas" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
@@ -6277,6 +6281,19 @@ function kuSimpanBendahara(tombol) {
         await bukaTabUang("atur");
     });
 }
+
+/* ---------------- VIDEO LOGO DI BERANDA ---------------- */
+(function () {
+    const v = document.getElementById("videoLogo"), kotak = v.parentElement;
+    const selesai = () => kotak.classList.add("selesai");
+    const putar = () => { kotak.classList.remove("selesai"); v.currentTime = 0; v.play().catch(selesai); };
+    v.addEventListener("ended", selesai);
+    document.getElementById("ulangVideo").addEventListener("click", putar);
+    // Diputar sekali saat terlihat. Pengguna yang mengurangi animasi cukup melihat gambar logonya.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return selesai();
+    const amati = new IntersectionObserver(e => { if (e[0].isIntersecting) { amati.disconnect(); putar(); } }, { threshold: 0.4 });
+    amati.observe(v);
+})();
 </script>
 
 </body>
