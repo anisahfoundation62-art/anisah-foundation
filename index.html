@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <script>if (new URLSearchParams(location.search).has("sk")) document.documentElement.classList.add("cek-sk");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Website resmi Yayasan Anisah Foundation di Kabupaten Pasuruan. Temukan informasi PAUD Terpadu Anisah, SD Islam Az Zahra, SMP Islam Az Zahra, TPQ As Syakur, Madin As Syakur, BLKK Anisah, dan penerimaan murid baru.">
@@ -898,6 +899,11 @@
       .ku-rinci{margin:0 0 12px;padding-left:18px;list-style:disc;font-size:14px}.ku-bukti{margin-bottom:14px}.ku-bukti img{display:block;max-width:100%;max-height:560px;border-radius:10px;border:1px solid #cbd5e1}
       .ku-cek{display:flex;gap:10px;align-items:center;font-size:15px;margin-bottom:12px;cursor:pointer}.ku-cek input{width:20px;height:20px;flex-shrink:0}
       .ku-angka td:not(:first-child),.ku-angka th:not(:first-child){text-align:right;white-space:nowrap}
+      .sr-daftar{margin-bottom:16px}.sr-baris{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #e2e8f0;font-size:15px}.sr-baris label{display:flex;gap:12px;align-items:center;flex:1;min-width:0;cursor:pointer}label.sr-baris{justify-content:flex-start;cursor:pointer}.sr-baris input{width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;flex:0 0 20px}.sr-baris label>span{min-width:0;flex:1}.sr-baris .impor-tombol{flex-shrink:0;margin:0}.sr-teks{min-width:0;overflow-wrap:anywhere}.sr-baris small{font-size:13px;overflow-wrap:anywhere}
+      .impor textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #94a3b8;border-radius:10px;background:#fff;font-size:15px;font-weight:400;line-height:1.5}.sr-lembaga{border-bottom:1px solid #e2e8f0;padding:10px 0}.sr-lembaga summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px}.sr-lembaga+.impor-tombol{margin-top:16px}
+      .sr-baris .sr-periksa{color:#92400e;font-weight:700}.sk-ket{background:#ecfdf5;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:15px;line-height:1.5}.sk-ket.perlu{background:#fef3c7}.impor .sk-tetap{margin-top:24px}
+      .sr-ttd{display:block;width:100%;max-width:450px;height:auto;margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;background:#fff}.sr-langkah{list-style:decimal;padding-left:20px;margin:0 0 12px;font-size:15px;line-height:1.6}.impor .sr-jarak{margin-top:14px}.sr-baris .impor-aksi{margin:0;justify-content:flex-end}
+      html.cek-sk body>*:not(#cekSK){display:none!important}#cekSK{min-height:100vh;box-sizing:border-box;background:#eef4f0;padding:20px 16px;font-size:16px;line-height:1.5;color:#1c2b22}.cek-isi{max-width:540px;margin:0 auto;background:#fff;border-radius:16px;padding:22px}.cek-kop{display:flex;gap:12px;align-items:center;margin-bottom:18px}.cek-kop img{width:52px;height:52px;object-fit:contain}.cek-kop p{margin:0}.cek-isi h1{font-size:24px;line-height:1.25;font-weight:800;margin:0 0 6px}.cek-isi p{margin:0 0 14px}.cek-hasil{border-radius:12px;padding:18px;margin-bottom:18px;color:#fff}.cek-hasil p{margin:0}.cek-hasil.ya{background:#166534}.cek-hasil.lewat{background:#92400e}.cek-hasil.tidak{background:#b91c1c}.cek-isi dl{margin:0 0 16px}.cek-isi dl div{padding:10px 0;border-top:1px solid #dbe5de}.cek-isi dt{font-size:14px;color:#526358}.cek-isi dd{margin:0;font-weight:700;overflow-wrap:anywhere}.cek-isi form{margin:0 0 12px}.cek-isi label{display:block;font-weight:700}.cek-isi input{display:block;box-sizing:border-box;width:100%;min-height:48px;margin:6px 0 12px;padding:8px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:17px;text-transform:uppercase}.cek-isi button{min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:#166534;color:#fff;font-weight:700}.cek-isi a{display:inline-block;padding:10px 0;color:#166534;font-weight:700;text-decoration:underline}
       .lap{color:#1c2938}.lap h2{font-size:22px;font-weight:800;margin:0}.lap h3{font-size:17px;font-weight:800;margin:0;color:#203b60}.lap h4{font-size:14px;font-weight:700;margin:16px 0 6px;color:#2a6239}
       .lap p{margin:0 0 6px;font-size:15px}.lap .lap-redup,.lap small{color:#526173;font-size:14px}
       .lap-unit{border:1px solid #d5dce5;border-radius:12px;padding:16px;margin-top:14px;background:#fff;break-inside:avoid-page}
@@ -977,6 +983,10 @@
                         <span class="w-9 h-9 rounded-lg bg-green-100 text-green-700 flex items-center justify-center"><i class="fas fa-people-roof"></i></span>
                         <span>Portal Wali Murid</span>
                     </a>
+                    <button type="button" onclick="bukaCekSK('')" class="w-full flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+                        <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fas fa-certificate"></i></span>
+                        <span>Cek Keaslian SK</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1444,6 +1454,12 @@
                 <button onclick="bukaMenu('keuangan')" data-menu="keuangan" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
                     <i class="fas fa-wallet w-6 text-indigo-600"></i>Keuangan
                 </button>
+                <button onclick="bukaMenu('surat')" data-menu="surat" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
+                    <i class="fas fa-envelope-open-text w-6 text-indigo-600"></i>Surat dan SK
+                </button>
+                <button onclick="bukaMenu('sk-saya')" data-menu="sk-saya" class="menu-portal w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
+                    <i class="fas fa-id-card w-6 text-indigo-600"></i>Data SK Saya
+                </button>
                 <a href="konten.html" target="_blank" data-menu="konten" class="hidden block w-full text-left p-3 rounded-xl font-semibold text-sm hover:bg-indigo-50 text-slate-700">
                     <i class="fas fa-photo-film w-6 text-indigo-600"></i>Konten Media Sosial
                 </a>
@@ -1619,6 +1635,19 @@
                     <div id="kuTab" class="impor-aksi" role="group" aria-label="Menu keuangan"></div>
                     <div id="kuIsi" class="pk-isi"></div>
                 </div>
+            </section>
+
+            <section id="page-surat" class="page-portal hidden">
+                <div class="mb-6"><h2 class="text-2xl font-black">Surat dan SK</h2><p class="text-sm text-slate-500 mt-1">SK guru semua lembaga dengan nomor otomatis.</p></div>
+                <div class="impor">
+                    <div id="srTab" class="impor-aksi" role="group" aria-label="Menu surat"></div>
+                    <div id="srIsi" class="pk-isi"></div>
+                </div>
+            </section>
+
+            <section id="page-sk-saya" class="page-portal hidden">
+                <div class="mb-6"><h2 class="text-2xl font-black">Data SK Saya</h2><p class="text-sm text-slate-500 mt-1">Dipakai yayasan untuk membuat Surat Keputusan Anda. Cukup diisi sekali.</p></div>
+                <div class="impor"><div id="skSaya"></div></div>
             </section>
 
             <section id="page-absensi" class="page-portal hidden">
@@ -2525,7 +2554,7 @@ async function prosesLogin(event) {
 
         terapkanHakMenu();
         gantiView("view-app");
-        bukaMenu(sesiAnisah.level === "Bendahara" ? "keuangan" : "dashboard");
+        bukaMenu(({ Bendahara: "keuangan", Ketua: "surat" })[sesiAnisah.level] || "dashboard");
         document.getElementById("kartuBarcodeGuru")?.classList.add("hidden");
         if (sesiAnisah.level === "Admin_Lembaga") iniciarBarcodeLembaga();
 
@@ -2759,7 +2788,7 @@ function terapkanHakMenu() {
 
         if (peran === "Pegawai") {
             boleh = [
-                "dashboard", "siswa", "perkembangan", "lapor-kegiatan", "absensi",
+                "dashboard", "siswa", "perkembangan", "sk-saya", "lapor-kegiatan", "absensi",
                 "grafik", "password", "izin"
             ].includes(menu);
 
@@ -2772,9 +2801,12 @@ function terapkanHakMenu() {
         } else if (peran === "Bendahara") {
             boleh = ["keuangan", "password"].includes(menu);
 
+        } else if (peran === "Ketua") {
+            boleh = ["surat", "password"].includes(menu);
+
         } else if (peran === "Admin_Pusat") {
             boleh = [
-                "dashboard", "lembaga", "pegawai", "siswa", "perkembangan", "wali", "keuangan", "konten",
+                "dashboard", "lembaga", "pegawai", "siswa", "perkembangan", "wali", "keuangan", "surat", "konten",
                 "absensi", "grafik", "laporan-absensi",
                 "akun", "berita", "pengaturan", "password", "izin"
             ].includes(menu);
@@ -2940,6 +2972,10 @@ function bukaMenu(menu) {
         muatDaftarWali();
     } else if (menu === "keuangan") {
         siapkanKeuangan();
+    } else if (menu === "surat") {
+        siapkanSurat();
+    } else if (menu === "sk-saya") {
+        muatSkSaya();
     } else if (menu === "absensi") {
         muatAbsensi();
     } else if (menu === "grafik") {
@@ -6281,6 +6317,388 @@ function kuSimpanBendahara(tombol) {
         await bukaTabUang("atur");
     });
 }
+
+/* ---------------- SURAT DAN SK ---------------- */
+
+let sr = { tab: "sk", data: null, pilih: new Set(), unit: "", saring: "", urut: 0 };
+const SR_ISIAN = [["nama", "Nama lengkap dan gelar"], ["tempat", "Tempat lahir"], ["lahir", "Tanggal lahir"], ["jk", "Jenis kelamin"], ["pendidikan", "Pendidikan / jurusan"], ["non_formal", "Pendidikan non formal"]];
+const srEl = id => document.getElementById(id);
+const srUnit = k => { const l = sr.data.atur.lembaga.find(x => x.kode === k); return l ? l.nama : "Belum dipilih"; };
+
+const srKetua = () => sesiAnisah.level === "Ketua";
+function siapkanSurat() { sr.pilih = new Set(); return muatSurat(srKetua() ? "sah" : "sk"); }
+async function muatSurat(tab) {
+    const u = ++sr.urut;
+    srEl("srIsi").innerHTML = "<p>Memuat...</p>";
+    try {
+        const d = await apiPost({ action: "surat_data" });
+        if (u !== sr.urut) return;
+        sr.data = d;
+        bukaTabSurat(tab || sr.tab);
+    } catch (error) { if (u === sr.urut) srEl("srIsi").innerHTML = '<p class="salah">' + escapeHTML(error.message || error) + "</p>"; }
+}
+function bukaTabSurat(tab) {
+    sr.tab = tab;
+    srEl("srTab").innerHTML = srTabs().map(([k, l]) => `<button type="button" class="impor-tombol ${k === tab ? "utama" : ""}" aria-pressed="${k === tab}" onclick="bukaTabSurat('${k}')">${l}</button>`).join("");
+    ({ sk: srSK, sah: srSah, buku: srBuku, ttd: srTtd, atur: srAtur })[tab]();
+}
+const srTunggu = () => sr.data.buku.filter(b => b.sah !== "Sah" && b.sah !== "Dicabut");
+function srTabs() {
+    const n = srTunggu().length, sah = ["sah", "Pengesahan" + (n ? ` (${n})` : "")];
+    return srKetua() ? [sah, ["buku", "Buku nomor"], ["ttd", "Tanda tangan"]] : [["sk", "Buat SK guru"], sah, ["buku", "Buku nomor"], ["ttd", "Tanda tangan"], ["atur", "Pengaturan"]];
+}
+
+function srSK() {
+    const a = sr.data.atur;
+    if (sr.data.kurang_atur) {
+        srEl("srIsi").innerHTML = `<h3>Isi pengaturan dulu</h3><p>Tahun pelajaran, tanggal, dan nama ketua dipakai di semua SK. Cukup diisi setahun sekali.</p><button type="button" class="impor-tombol utama" onclick="bukaTabSurat('atur')">Buka Pengaturan</button>`;
+        return;
+    }
+    srEl("srIsi").innerHTML = `<p>Tahun pelajaran <b>${escapeHTML(a.tahun)}</b>, ditetapkan ${escapeHTML(kuTgl(a.ditetapkan))}. Centang gurunya, lalu buat SK. Setelah disahkan ketua, guru bisa mengunduh PDF-nya sendiri.</p><div class="pk-form"><label>Lembaga<select id="srUnit" onchange="sr.unit=this.value;srDaftar()"><option value="">Semua lembaga</option>${a.lembaga.map(l => `<option value="${escapeHTML(l.kode)}" ${l.kode === sr.unit ? "selected" : ""}>${escapeHTML(l.nama)}</option>`).join("")}</select></label><label>Cari<input id="srCari" oninput="srDaftar()" placeholder="Nama guru"></label><label>Tampilkan<select id="srSaring" onchange="sr.saring=this.value;srDaftar()">${[["", "Semua"], ["periksa", "Perlu diperiksa"], ["belum", "Belum lengkap"], ["siap", "Siap dibuat SK"]].map(([v, t]) => `<option value="${v}" ${v === sr.saring ? "selected" : ""}>${t}</option>`).join("")}</select></label></div><div id="srDaftar"></div><div class="impor-aksi"><button type="button" id="srBuat" class="impor-tombol utama" onclick="srBuatSK(this)"></button><button type="button" class="impor-tombol" onclick="srForm(-1)">Tambah guru</button><button type="button" class="impor-tombol" onclick="srSalinIngat(this)">Salin pengingat WA</button></div>`;
+    srDaftar();
+}
+function srTampil() {
+    const cari = srEl("srCari").value.toLowerCase().trim();
+    const cocok = { periksa: g => g.periksa === "Menunggu", belum: g => g.kurang.length && g.periksa !== "Menunggu", siap: g => !g.kurang.length }[sr.saring] || (() => true);
+    return sr.data.guru.map((g, i) => ({ g, i })).filter(({ g }) => cocok(g) && (!sr.unit || g.lembaga === sr.unit) && g.nama.toLowerCase().includes(cari));
+}
+function srDaftar() {
+    const isi = srTampil(), siap = isi.filter(({ g }) => !g.kurang.length), k = srEl("srDaftar");
+    k.innerHTML = isi.length ? `<p>${isi.length} orang, ${siap.length} siap dibuat SK, <b>${isi.filter(({ g }) => g.periksa === "Menunggu").length}</b> perlu diperiksa.</p><div class="sr-daftar">${siap.length ? `<label class="sr-baris"><input type="checkbox" data-semua ${siap.every(({ g }) => sr.pilih.has(g.id)) ? "checked" : ""}><span><b>Pilih semua yang lengkap</b></span></label>` : ""}${isi.map(({ g, i }) => `<div class="sr-baris"><label><input type="checkbox" value="${escapeHTML(g.id)}" ${g.kurang.length ? "disabled" : ""} ${sr.pilih.has(g.id) && g.id ? "checked" : ""}><span><b>${escapeHTML(g.nama)}</b><br><small>${escapeHTML([srUnit(g.lembaga), g.status, g.jabatan].filter(Boolean).join(", "))}</small><br><small class="${g.periksa === "Menunggu" ? "sr-periksa" : g.kurang.length ? "salah" : ""}">${escapeHTML(g.periksa === "Menunggu" ? "Guru sudah mengisi, perlu diperiksa" : g.periksa === "Dikembalikan" ? "Dikembalikan ke guru: " + g.catatan : g.kurang.length ? "Belum ada: " + g.kurang.join(", ") : g.nomor ? g.nomor + (g.sah === "Sah" ? ", sudah disahkan" : ", menunggu pengesahan") : "Siap dibuat")}</small></span></label><button type="button" class="impor-tombol ${g.periksa === "Menunggu" ? "utama" : ""}" onclick="srForm(${i})">${g.periksa === "Menunggu" ? "Periksa" : g.kurang.length ? "Lengkapi" : "Ubah"}</button></div>`).join("")}</div>` : "<p>Belum ada guru di pilihan ini.</p>";
+    k.onchange = e => {
+        if (e.target.hasAttribute("data-semua")) { siap.forEach(({ g }) => e.target.checked ? sr.pilih.add(g.id) : sr.pilih.delete(g.id)); srDaftar(); }
+        else e.target.checked ? sr.pilih.add(e.target.value) : sr.pilih.delete(e.target.value);
+        srHitung();
+    };
+    srHitung();
+}
+function srHitung() { const n = sr.pilih.size; srEl("srBuat").textContent = n ? `Buat ${n} SK dan unduh Word` : "Buat SK dan unduh Word"; }
+
+function srForm(i) {
+    const g = i < 0 ? { nama: "", lembaga: sr.unit, status: "GTY", tempat: "", lahir: "", induk: "", tugas: "", jk: "", pendidikan: "", non_formal: "", diangkat: "Guru" } : { ...sr.data.guru[i] }, lama = { ...g }, dariGuru = !!g.usulan;
+    if (dariGuru) Object.assign(g, JSON.parse(g.usulan));
+    const tulis = (n, v) => n === "lahir" ? kuTgl(v) : v, beda = dariGuru ? SR_ISIAN.filter(([n]) => lama[n] && lama[n] !== g[n]) : [];
+    const f = (n, l, x) => `<label>${l}<input data-f="${n}" value="${escapeHTML(g[n])}" ${x || ""}></label>`, o = (n, l, d) => `<label>${l}<select data-f="${n}"><option value="">Pilih</option>${d.map(([v, t]) => `<option value="${escapeHTML(v)}" ${v === g[n] ? "selected" : ""}>${escapeHTML(t)}</option>`).join("")}</select></label>`;
+    srEl("srIsi").innerHTML = `<h3>${i < 0 ? "Tambah guru" : dariGuru ? "Periksa data dari guru" : "Data untuk SK"}</h3>${dariGuru ? "<p>Cocokkan dengan ijazah atau KTP, lalu setujui. Data yang salah bisa langsung Anda betulkan di sini.</p>" : ""}${beda.length ? `<ul class="ku-rinci">${beda.map(([n, l]) => `<li>${l} diubah dari <b>${escapeHTML(tulis(n, lama[n]))}</b> menjadi <b>${escapeHTML(tulis(n, g[n]))}</b></li>`).join("")}</ul>` : ""}${i < 0 ? "<p>Untuk guru yang belum punya akun di website. Guru yang sudah punya akun muncul sendiri di daftar.</p>" : ""}<div class="pk-form" id="srForm">${f("nama", "Nama lengkap dan gelar", 'maxlength="120"')}${o("lembaga", "Lembaga", sr.data.atur.lembaga.map(l => [l.kode, l.nama]))}${o("status", "Status", [["GTY", "GTY (guru tetap)"], ["GTT", "GTT (guru tidak tetap)"]])}${f("induk", "NIGTY atau nomor induk (boleh kosong)", 'maxlength="40"')}${f("tempat", "Tempat lahir", 'maxlength="80"')}${f("lahir", "Tanggal lahir", 'type="date"')}${o("jk", "Jenis kelamin", [["Laki-laki", "Laki-laki"], ["Perempuan", "Perempuan"]])}${f("pendidikan", "Pendidikan / jurusan", 'maxlength="120" placeholder="Contoh: S1 PGSD"')}${f("non_formal", "Pendidikan non formal (untuk TPQ dan Madin)", 'maxlength="120" placeholder="Contoh: Pondok Pesantren"')}${o("diangkat", "Diangkat sebagai", [["Guru", "Guru"], ["Kepala Sekolah", "Kepala Sekolah"]])}${f("tugas", "Tugas tambahan (boleh kosong)", 'maxlength="120" placeholder="Contoh: Wali Kelas 1"')}</div><div class="impor-aksi"><button type="button" class="impor-tombol utama" onclick="srSimpanGuru(this,${i})">${dariGuru ? "Setujui" : "Simpan"}</button>${dariGuru ? `<button type="button" class="impor-tombol" onclick="srKembalikan(this,${i})">Kembalikan ke guru</button>` : ""}<button type="button" class="impor-tombol" onclick="bukaTabSurat('sk')">Kembali</button>${i < 0 ? "" : `<button type="button" class="impor-tombol bahaya" onclick="srHapusGuru(this,${i})">Hapus dari daftar SK</button>`}</div>`;
+}
+function srSimpanGuru(tombol, i) {
+    return pkSimpan(tombol, async function () {
+        const d = i < 0 ? {} : srRujuk(i), periksa = i >= 0 && !!sr.data.guru[i].usulan;
+        srEl("srForm").querySelectorAll("[data-f]").forEach(x => { d[x.dataset.f] = x.value; });
+        await apiPost({ action: "surat_guru", data: d });
+        await muatSurat("sk");
+        // Setelah satu disetujui, langsung buka berikutnya.
+        if (periksa) { const n = sr.data.guru.findIndex(g => g.periksa === "Menunggu" && (!sr.unit || g.lembaga === sr.unit)); if (n >= 0) srForm(n); }
+    });
+}
+const srRujuk = i => ({ id: sr.data.guru[i].id, pegawai: sr.data.guru[i].pegawai, usulan: sr.data.guru[i].usulan });
+function srKembalikan(tombol, i) {
+    const catatan = prompt("Apa yang perlu diperbaiki guru?");
+    if (!catatan) return;
+    return pkSimpan(tombol, async function () { await apiPost({ action: "surat_guru", data: srRujuk(i), kembalikan: true, catatan: catatan }); await muatSurat("sk"); });
+}
+function srSalinIngat(tombol) {
+    return pkSimpan(tombol, async function () {
+        const g = sr.data.guru.filter(x => x.pegawai && (!sr.unit || x.lembaga === sr.unit) && x.periksa !== "Menunggu" && x.kurang.length);
+        if (!g.length) return tampilPesan("Semua sudah mengisi", "Tidak ada yang perlu diingatkan.", "success");
+        const teks = `Assalamu'alaikum, Bapak/Ibu.\n\nMohon mengisi data untuk SK tahun pelajaran ${sr.data.atur.tahun}:\n1. Buka anisahfoundation.com\n2. Masuk lewat Portal Pegawai\n3. Buka menu Data SK Saya, isi, lalu tekan Kirim\n\nYang belum lengkap:\n${g.map((x, n) => `${n + 1}. ${x.nama}`).join("\n")}\n\nTerima kasih.`;
+        await navigator.clipboard.writeText(teks);
+        await tampilPesan("Pengingat disalin", `Berisi ${g.length} nama. Tempelkan di grup WhatsApp guru.`, "success");
+    });
+}
+function srHapusGuru(tombol, i) {
+    const g = sr.data.guru[i];
+    if (!confirm(`Hapus ${g.nama} dari daftar SK? Akun dan nomor SK yang sudah tercatat tidak ikut terhapus.`)) return;
+    return pkSimpan(tombol, async function () {
+        await apiPost({ action: "surat_guru", data: srRujuk(i), hapus: true });
+        sr.pilih.delete(g.id);
+        await muatSurat("sk");
+    });
+}
+function srUnduh(h) {
+    const biner = atob(h.word), b = new Uint8Array(biner.length);
+    for (let i = 0; i < biner.length; i++) b[i] = biner.charCodeAt(i);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([b], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }));
+    a.download = h.nama.replace(/[\\/:*?"<>|]/g, "-") + ".docx";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+function srBuatSK(tombol) {
+    return pkSimpan(tombol, async function () {
+        const id = [...sr.pilih], g = sr.data.guru.filter(x => sr.pilih.has(x.id)), baru = g.filter(x => !x.nomor).length, sah = g.filter(x => x.sah === "Sah").length;
+        if (!id.length) throw new Error("Centang dulu guru yang mau dibuatkan SK.");
+        if (!confirm(`Buat ${id.length} SK tahun pelajaran ${sr.data.atur.tahun}?` + (baru ? `\n\n${baru} nomor baru akan dicatat di buku nomor.` : "") + (id.length - baru ? `\n\n${id.length - baru} sudah punya nomor, jadi nomornya tetap.` : "") + (sah ? `\n\n${sah} sudah disahkan ketua. Kalau isinya berubah, SK itu perlu disahkan lagi.` : ""))) return;
+        const h = await apiPost({ action: "surat_sk", guru: id });
+        srUnduh(h);
+        sr.pilih = new Set();
+        await tampilPesan("SK selesai dibuat", h.jumlah + " SK terunduh dalam satu file Word untuk tanda tangan basah. Untuk PDF bertanda tangan, lanjutkan ke tab Pengesahan." + (h.ulang ? " " + h.ulang + " SK berubah dan perlu disahkan lagi." : ""), "success");
+        await muatSurat("sk");
+    });
+}
+
+function srBuku() {
+    srEl("srIsi").innerHTML = `<label class="pk-cari">Cari<input id="srCariBuku" oninput="srDaftarBuku()" placeholder="Nama atau nomor SK"></label><div id="srBuku"></div>`;
+    srDaftarBuku();
+}
+function srDaftarBuku() {
+    const cari = srEl("srCariBuku").value.toLowerCase().trim(), isi = sr.data.buku.filter(b => (b.nama + " " + b.nomor).toLowerCase().includes(cari));
+    srEl("srBuku").innerHTML = isi.length ? `<div class="sr-daftar">${isi.slice(0, 200).map(b => `<div class="sr-baris"><span class="sr-teks"><b>${escapeHTML(b.nomor)}</b><br><small>${escapeHTML(b.nama)}, ${escapeHTML(b.lembaga)}, tahun ${escapeHTML(b.tahun)}</small><br><small class="${b.sah === "Dicabut" ? "salah" : ""}">${escapeHTML(b.sah === "Sah" ? "Disahkan " + kuTgl(b.waktu_sah) : b.sah === "Dicabut" ? "Dicabut: " + b.alasan : "Menunggu pengesahan")}</small></span>${b.sah === "Dicabut" ? "" : `<span class="impor-aksi" data-id="${escapeHTML(b.id)}">${b.sah === "Sah" ? `<button type="button" class="impor-tombol" onclick="srPdf(this)">PDF</button>` : ""}${srKetua() ? "" : `<button type="button" class="impor-tombol" onclick="srUnduhLagi(this)">Word</button>`}<button type="button" class="impor-tombol bahaya" onclick="srCabut(this)">Cabut</button></span>`}</div>`).join("")}</div>` : "<p>Belum ada nomor yang tercatat.</p>";
+}
+function srUnduhLagi(tombol) { return pkSimpan(tombol, async function () { srUnduh(await apiPost({ action: "surat_unduh", id: tombol.parentElement.dataset.id })); }); }
+
+function srAtur() {
+    const a = sr.data.atur, f = (n, l, x) => `<label>${l}<input data-f="${n}" value="${escapeHTML(a[n])}" ${x || ""}></label>`;
+    srEl("srIsi").innerHTML = `<div id="srAtur"><div class="pk-form">${f("tahun", "Tahun pelajaran", 'placeholder="2026/2027"')}${f("tmt", "Terhitung mulai tanggal", 'type="date"')}${f("ditetapkan", "Tanggal ditetapkan", 'type="date"')}${f("sampai", "Berlaku sampai", 'type="date"')}${f("tempat", "Ditetapkan di")}${f("ketua", "Nama ketua yayasan")}<label>Urutan nomor<select data-f="per_lembaga"><option value="1">Tiap lembaga punya urutan sendiri</option><option value="" ${a.per_lembaga ? "" : "selected"}>Digabung semua lembaga</option></select></label>${f("awal", "Mulai dari nomor", 'inputmode="numeric" placeholder="1 atau 0021"')}<label>Kertas<select data-f="kertas"><option>F4</option><option ${a.kertas === "A4" ? "selected" : ""}>A4</option></select></label></div><label class="pk-cari">Dasar hukum (satu baris satu aturan)<textarea data-f="dasar" rows="9">${escapeHTML(a.dasar)}</textarea></label><h3>Tulisan dan tembusan tiap lembaga</h3><p>Klik nama lembaga untuk mengubah nomor awal, tanggal, tembusan, dan tulisannya.</p>${a.lembaga.map(l => { const t = (n, j, x) => `<label>${j}<input data-l="${n}" value="${escapeHTML(l[n])}" ${x || ""}></label>`; return `<details class="sr-lembaga" data-kode="${escapeHTML(l.kode)}"><summary>${escapeHTML(l.nama)}${l.alamat ? "" : ' <span class="salah">alamat belum diisi</span>'}</summary><div class="pk-form">${t("singkatan", "Singkatan di nomor SK")}${t("nama", "Nama lengkap di SK")}${t("alamat", "Alamat di SK")}${t("murid", "Sebutan murid")}<label>Pendidikan non formal<select data-l="non_formal"><option value="">Tidak dicantumkan</option><option value="Ya" ${l.non_formal ? "selected" : ""}>Dicantumkan</option></select></label></div><p><b>Nomor dan tanggal khusus lembaga ini.</b> Kosongkan kalau sama dengan pengaturan umum.</p><div class="pk-form">${t("awal", "Mulai dari nomor", 'inputmode="numeric" placeholder="Contoh: 0987"')}<label>Saat ganti tahun, nomor<select data-l="lanjut"><option value="">Mulai lagi dari awal</option><option value="Ya" ${l.lanjut ? "selected" : ""}>Lanjut terus</option></select></label>${t("tahun", "Tahun pelajaran", 'placeholder="' + escapeHTML(a.tahun || "2026/2027") + '"')}${t("tmt", "Terhitung mulai", 'type="date"')}${t("ditetapkan", "Tanggal ditetapkan", 'type="date"')}${t("sampai", "Berlaku sampai", 'type="date"')}</div><label class="pk-cari">Tembusan (satu baris satu penerima, nomornya otomatis)<textarea data-l="daftar_tembusan" rows="5">${escapeHTML(l.daftar_tembusan)}</textarea></label><label class="pk-cari">Dasar hukum khusus lembaga ini<textarea data-l="dasar" rows="3">${escapeHTML(l.dasar)}</textarea></label></details>`; }).join("")}<button type="button" class="impor-tombol utama" onclick="srSimpanAtur(this)">Simpan pengaturan</button></div>`;
+}
+function srSimpanAtur(tombol) {
+    return pkSimpan(tombol, async function () {
+        const d = { lembaga: [] }, k = srEl("srAtur");
+        k.querySelectorAll("[data-f]").forEach(x => { d[x.dataset.f] = x.value; });
+        d.per_lembaga = !!d.per_lembaga;
+        k.querySelectorAll("[data-kode]").forEach(b => { const l = { kode: b.dataset.kode }; b.querySelectorAll("[data-l]").forEach(x => { l[x.dataset.l] = x.value; }); d.lembaga.push(l); });
+        await apiPost({ action: "surat_atur", data: d });
+        await tampilPesan("Pengaturan tersimpan", "", "success");
+        await muatSurat("sk");
+    });
+}
+
+/* Halaman guru: mengisi datanya sendiri. */
+async function muatSkSaya() {
+    const k = document.getElementById("skSaya");
+    k.innerHTML = "<p>Memuat...</p>";
+    try {
+        const h = await apiPost({ action: "surat_saya" }), d = h.data, t = h.tetap;
+        const ket = { Menunggu: ["Data sudah terkirim", "Sedang menunggu diperiksa Admin Pusat. Kalau ada yang salah, Anda masih bisa membetulkan lalu mengirim lagi."], Dikembalikan: ["Perlu diperbaiki", h.catatan], Diperiksa: ["Data sudah disetujui", "Tidak perlu mengisi lagi, kecuali ada yang berubah, misalnya gelar baru."] }[h.periksa] || ["Isi data Anda", "Tulis sesuai ijazah atau KTP, karena akan tercetak di SK."];
+        k.innerHTML = `${h.sk.length ? `<h3>SK Anda</h3><div class="sr-daftar">${h.sk.map(s => `<div class="sr-baris"><span class="sr-teks"><b>Tahun ${escapeHTML(s.tahun)}</b><br><small>${escapeHTML(s.nomor)}</small>${s.sah ? "" : "<br><small>Menunggu disahkan ketua</small>"}</span>${s.sah ? `<span data-id="${escapeHTML(s.id)}"><button type="button" class="impor-tombol utama" onclick="srPdf(this)">Unduh PDF</button></span>` : ""}</div>`).join("")}</div><p>PDF sudah lengkap dengan tanda tangan, stempel, dan barcode keaslian. Kalau perlu tanda tangan basah, mintalah ke admin yayasan.</p><h3 class="sk-tetap">Data Anda</h3>` : ""}<div class="sk-ket ${h.periksa === "Dikembalikan" ? "perlu" : ""}" role="status"><b>${escapeHTML(ket[0])}</b><br>${escapeHTML(ket[1])}</div><div class="pk-form">${SR_ISIAN.filter(([n]) => n !== "non_formal" || h.non_formal).map(([n, l]) => n === "jk" ? `<label>${l}<select data-f="jk"><option value="">Pilih</option>${["Laki-laki", "Perempuan"].map(v => `<option ${v === d.jk ? "selected" : ""}>${v}</option>`).join("")}</select></label>` : `<label>${l}<input data-f="${n}" value="${escapeHTML(d[n])}" ${{ lahir: 'type="date"', nama: 'maxlength="120" placeholder="Contoh: Siti Aminah, S.Pd"', tempat: 'maxlength="80"', pendidikan: 'maxlength="120" placeholder="Contoh: S1 PGSD"', non_formal: 'maxlength="120" placeholder="Contoh: Pondok Pesantren"' }[n]}></label>`).join("")}</div><button type="button" class="impor-tombol utama" onclick="kirimSkSaya(this)">${h.periksa ? "Kirim perubahan" : "Kirim"}</button><h3 class="sk-tetap">Ditentukan yayasan</h3><ul class="ku-rinci">${[["Lembaga", t.lembaga], ["Status", t.status], ["NIGTY atau nomor induk", t.induk], ["Tugas tambahan", t.tugas]].map(([l, v]) => `<li>${l}: <b>${escapeHTML(v || "belum diisi")}</b></li>`).join("")}</ul><p>Kalau bagian ini salah, sampaikan ke Admin Pusat.</p>`;
+    } catch (error) { k.innerHTML = '<p class="salah">' + escapeHTML(error.message || error) + "</p>"; }
+}
+function kirimSkSaya(tombol) {
+    return pkSimpan(tombol, async function () {
+        const d = {};
+        document.querySelectorAll("#skSaya [data-f]").forEach(x => { d[x.dataset.f] = x.value; });
+        const h = await apiPost({ action: "surat_saya_simpan", data: d });
+        await tampilPesan(h.sama ? "Tidak ada yang berubah" : "Data terkirim", h.sama ? "" : "Admin Pusat akan memeriksanya sebelum SK dibuat.", "success");
+        await muatSkSaya();
+    });
+}
+
+/* Pengesahan oleh ketua. */
+function srSah() {
+    const isi = srTunggu(), k = srKetua();
+    if (!sr.data.ttd) { srEl("srIsi").innerHTML = `<h3>Unggah tanda tangan dan stempel dulu</h3><p>Keduanya dipasang di PDF setelah SK disahkan.</p><button type="button" class="impor-tombol utama" onclick="bukaTabSurat('ttd')">Buka Tanda tangan</button>`; return; }
+    if (!isi.length) { srEl("srIsi").innerHTML = "<p>Tidak ada SK yang menunggu pengesahan.</p>"; return; }
+    srEl("srIsi").innerHTML = `<p>${k ? "Periksa daftar ini. Setelah disahkan, tanda tangan dan stempel dipasang di PDF dan guru bisa mengunduhnya." : "Ketua bisa mengesahkan dari akunnya sendiri. Kalau tidak, pakai lembar persetujuan di bawah."}</p><div id="srSahDaftar" class="sr-daftar"><label class="sr-baris"><input type="checkbox" data-semua><span><b>Pilih semua (${isi.length})</b></span></label>${isi.map(b => `<div class="sr-baris"><label><input type="checkbox" value="${escapeHTML(b.id)}"><span><b>${escapeHTML(b.nama)}</b><br><small>${escapeHTML([b.jenis, b.lembaga, "berlaku sampai " + b.sampai].join(", "))}</small><br><small>${escapeHTML(b.nomor)}${b.sah === "Diperbarui" ? ", isinya berubah" : ""}</small></span></label></div>`).join("")}</div>${k ? `<div class="pk-form"><label>Password akun Anda<input id="srSandi" type="password" autocomplete="current-password"></label></div><button type="button" class="impor-tombol utama" onclick="srSahkan(this)">Sahkan SK yang dipilih</button>` : `<h3>Dengan lembar persetujuan</h3><ol class="sr-langkah"><li>Centang SK, lalu cetak daftarnya.</li><li>Ketua membaca dan menandatangani lembar itu.</li><li>Foto lembarnya, lalu unggah di sini dengan SK yang sama tercentang.</li></ol><div class="impor-aksi"><button type="button" class="impor-tombol" onclick="srCetakDaftar()">Cetak daftar</button></div><div class="pk-form"><label>Foto lembar yang sudah ditandatangani<input id="srBukti" type="file" accept="image/*"></label></div><label class="ku-cek"><input id="srCek" type="checkbox"><span>Semua SK yang saya centang ada di lembar yang ditandatangani ketua.</span></label><button type="button" class="impor-tombol utama" onclick="srSahkan(this)">Sahkan dengan lembar ini</button>`}`;
+    srEl("srSahDaftar").onchange = e => { const x = [...srEl("srSahDaftar").querySelectorAll("input[value]:not([data-semua])")]; if (e.target.hasAttribute("data-semua")) x.forEach(c => { c.checked = e.target.checked; }); else srEl("srSahDaftar").querySelector("[data-semua]").checked = x.every(c => c.checked); };
+}
+const srSahPilih = () => { const id = new Set([...srEl("srSahDaftar").querySelectorAll("input:checked:not([data-semua])")].map(x => x.value)); return srTunggu().filter(b => id.has(b.id)); };
+function srSahkan(tombol) {
+    return pkSimpan(tombol, async function () {
+        const isi = srSahPilih(), d = { action: "surat_sahkan", id: isi.map(b => b.id), versi: Object.fromEntries(isi.map(b => [b.id, b.waktu])) };
+        if (!isi.length) throw new Error("Centang SK yang mau disahkan.");
+        if (srKetua()) {
+            d.password = srEl("srSandi").value;
+            if (!d.password) throw new Error("Isi password akun Anda.");
+        } else {
+            const f = srEl("srBukti").files[0];
+            if (!f) throw new Error("Unggah foto lembar yang sudah ditandatangani ketua.");
+            d.sudah_cek = srEl("srCek").checked;
+            const c = await srKanvas(f, 1800);
+            d.bukti = c.toDataURL("image/jpeg", 0.8).split(",")[1];
+        }
+        if (!confirm(`Sahkan ${isi.length} SK?`)) return;
+        const h = await apiPost(d);
+        await tampilPesan("SK sudah disahkan", h.jumlah + " SK sekarang bisa diunduh guru di menu Data SK Saya.", "success");
+        await muatSurat("sah");
+    });
+}
+function srCetakDaftar() {
+    const isi = srSahPilih();
+    if (!isi.length) return tampilPesan("Belum ada yang dipilih", "Centang SK yang mau dimasukkan ke daftar.", "warning");
+    const s = 'style="border:1px solid #555;padding:5px 7px;text-align:left;vertical-align:top"';
+    cetakIsi(`<h2 style="font-size:19px">Lembar persetujuan penerbitan SK</h2><p>Saya, Ketua Yayasan Anisah Foundation, menyetujui penerbitan ${isi.length} Surat Keputusan di bawah ini dengan gambar tanda tangan saya dan stempel yayasan.</p><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th ${s}>No</th><th ${s}>Nomor SK</th><th ${s}>Nama</th><th ${s}>Status</th><th ${s}>Berlaku sampai</th></tr></thead><tbody>${isi.map((b, i) => `<tr><td ${s}>${i + 1}</td><td ${s}>${escapeHTML(b.nomor)}</td><td ${s}>${escapeHTML(b.nama)}</td><td ${s}>${escapeHTML(b.jenis.replace("SK ", ""))}</td><td ${s}>${escapeHTML(b.sampai)}</td></tr>`).join("")}</tbody></table><div style="margin:28px 0 0 55%;break-inside:avoid"><p>Tanggal: ....................................</p><p>Ketua Yayasan Anisah Foundation</p><p style="margin-top:70px"><b>${escapeHTML(sr.data.atur.ketua)}</b></p></div>`);
+}
+function srCabut(tombol) {
+    const b = sr.data.buku.find(x => x.id === tombol.parentElement.dataset.id), alasan = prompt(`Alasan mencabut SK ${b.nama}? Kalau barcode-nya dipindai, akan tertulis sudah dicabut.`);
+    if (!alasan) return;
+    return pkSimpan(tombol, async function () { await apiPost({ action: "surat_cabut", id: b.id, alasan: alasan }); await muatSurat("buku"); });
+}
+
+function srTtd() {
+    const t = sr.data.ttd;
+    srEl("srIsi").innerHTML = `<h3>Tanda tangan dan stempel</h3><p>${t ? `Terpasang sejak ${escapeHTML(kuTgl(t.waktu))}, diunggah oleh ${escapeHTML(t.oleh)}.` : "Belum ada."}${srKetua() ? "" : " Unggah dengan izin ketua."}</p>${t ? `<button type="button" class="impor-tombol" onclick="srLihatTtd(this)">Lihat yang terpasang</button>` : ""}<p class="sr-jarak">Tanda tangan dan cap stempel masing-masing di kertas putih polos. Foto dari atas di tempat terang, atau pakai hasil scan. Latar putihnya dibuang otomatis.</p><div class="pk-form"><label>Gambar tanda tangan<input id="srFTtd" type="file" accept="image/*" onchange="srGabung()"></label><label>Gambar stempel<input id="srFCap" type="file" accept="image/*" onchange="srGabung()"></label></div><div id="srHasil"></div>${srKetua() ? "" : `<h3 class="sk-tetap">Akun ketua</h3><p>${sr.data.akun_ketua.length ? "Sudah ada: <b>" + escapeHTML(sr.data.akun_ketua.join(", ")) + "</b>. Tulis username yang sama untuk mengganti password-nya." : "Ketua masuk lewat Portal Admin dan hanya melihat menu surat."}</p><div class="pk-form"><label>Username<input id="srUser" autocomplete="off"></label><label>Password baru<input id="srPass" type="password" autocomplete="new-password"></label></div><button type="button" class="impor-tombol" onclick="srAkun(this)">Simpan akun ketua</button>`}`;
+}
+function srLihatTtd(tombol) {
+    return pkSimpan(tombol, async function () { const h = await apiPost({ action: "surat_ttd_lihat" }), g = document.createElement("img"); g.className = "sr-ttd"; g.alt = "Tanda tangan dan stempel yang terpasang"; g.src = "data:image/png;base64," + h.gambar; srEl("srHasil").replaceChildren(g); });
+}
+function srAkun(tombol) {
+    return pkSimpan(tombol, async function () { await apiPost({ action: "surat_ketua", username: srEl("srUser").value.trim(), password: srEl("srPass").value }); await tampilPesan("Akun ketua tersimpan", "Sampaikan username dan password langsung ke ketua, lalu minta beliau menggantinya.", "success"); await muatSurat("ttd"); });
+}
+async function srKanvas(file, maks) {
+    const u = URL.createObjectURL(file), g = new Image();
+    try {
+        await new Promise((ok, gagal) => { g.onload = ok; g.onerror = () => gagal(new Error("Gambar tidak bisa dibuka. Pakai JPG atau PNG.")); g.src = u; });
+        const s = Math.min(1, maks / Math.max(g.naturalWidth, g.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(g.naturalWidth * s)); c.height = Math.max(1, Math.round(g.naturalHeight * s));
+        const x = c.getContext("2d");
+        x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(g, 0, 0, c.width, c.height);
+        return c;
+    } finally { URL.revokeObjectURL(u); }
+}
+// Membuang warna kertas, lalu memotong sisa ruang kosong di pinggirnya.
+async function srBersih(file) {
+    const c = await srKanvas(file, 1000), x = c.getContext("2d"), d = x.getImageData(0, 0, c.width, c.height), p = d.data, hitung = new Uint32Array(256);
+    const gelap = i => Math.min(p[i], p[i + 1], p[i + 2]);
+    for (let i = 0; i < p.length; i += 4) hitung[gelap(i)]++;
+    let kertas = 255, n = 0;
+    while (kertas > 0 && (n += hitung[kertas]) < p.length / 4 * 0.4) kertas--;
+    if (kertas < 90) throw new Error("Latar gambar terlalu gelap. Pakai kertas putih dan foto di tempat terang.");
+    let a = c.width, b = c.height, q = -1, r = -1;
+    for (let i = 0; i < p.length; i += 4) {
+        const k = Math.max(0, Math.min(1, (kertas - gelap(i) - 28) / 60));
+        p[i + 3] = Math.round(k * 255);
+        if (k > 0.5) { const px = i / 4 % c.width, py = Math.floor(i / 4 / c.width); a = Math.min(a, px); q = Math.max(q, px); b = Math.min(b, py); r = Math.max(r, py); }
+    }
+    if (q - a < 20 || r - b < 10) throw new Error("Tulisannya tidak terbaca. Coba foto yang lebih jelas.");
+    x.putImageData(d, 0, 0);
+    const h = document.createElement("canvas");
+    h.width = q - a + 1; h.height = r - b + 1;
+    h.getContext("2d").drawImage(c, a, b, h.width, h.height, 0, 0, h.width, h.height);
+    return h;
+}
+async function srGabung() {
+    const f = srEl("srFTtd").files[0], s = srEl("srFCap").files[0], k = srEl("srHasil");
+    if (!f || !s) { k.innerHTML = "<p>Pilih kedua gambarnya.</p>"; return; }
+    try {
+        const [t, c] = await Promise.all([srBersih(f), srBersih(s)]), g = document.createElement("canvas"), x = g.getContext("2d");
+        g.width = 900; g.height = 420; g.className = "sr-ttd";
+        const taruh = (m, l, a, w, h) => { const z = Math.min(w / m.width, h / m.height); x.drawImage(m, l + (w - m.width * z) / 2, a + (h - m.height * z) / 2, m.width * z, m.height * z); };
+        taruh(c, 20, 20, 380, 380); taruh(t, 220, 60, 660, 300);
+        k.innerHTML = "<h3>Hasilnya di SK</h3>";
+        k.append(g);
+        k.insertAdjacentHTML("beforeend", `<p>Kalau ada bercak atau garis yang hilang, coba foto yang lebih terang.</p><button type="button" class="impor-tombol utama" onclick="srSimpanTtd(this)">Pakai gambar ini</button>`);
+    } catch (error) { k.innerHTML = '<p class="salah">' + escapeHTML(error.message || error) + "</p>"; }
+}
+function srSimpanTtd(tombol) {
+    return pkSimpan(tombol, async function () {
+        await apiPost({ action: "surat_ttd", gambar: srEl("srHasil").querySelector("canvas").toDataURL("image/png").split(",")[1] });
+        await tampilPesan("Tanda tangan dan stempel tersimpan", "Dipakai untuk SK yang disahkan mulai sekarang.", "success");
+        await muatSurat("ttd");
+    });
+}
+
+/* ---------------- PDF SK DAN CEK KEASLIAN ---------------- */
+
+let pustakaPdf = null;
+function muatPustakaPdf() {
+    if (window.jspdf) return Promise.resolve();
+    if (!pustakaPdf) pustakaPdf = new Promise(function (ok, gagal) {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js";
+        s.onload = ok;
+        s.onerror = function () { pustakaPdf = null; s.remove(); gagal(new Error("Pembuat PDF gagal dimuat. Periksa internet, lalu coba lagi.")); };
+        document.head.appendChild(s);
+    });
+    return pustakaPdf;
+}
+function srPdf(tombol) {
+    return pkSimpan(tombol, async function () {
+        const tulisan = tombol.textContent;
+        tombol.textContent = "Menyiapkan...";
+        try {
+            const [h] = await Promise.all([apiPost({ action: "surat_pdf", id: tombol.parentElement.dataset.id }), muatPustakaPdf()]);
+            buatPdfSK(h).save(`SK ${h.isi.NAMA}`.replace(/[\\/:*?"<>|]/g, "-") + ".pdf");
+        } finally { tombol.textContent = tulisan; }
+    });
+}
+function buatPdfSK(h) {
+    // Kalau isinya panjang, huruf dikecilkan sedikit supaya tetap satu halaman.
+    for (const ukuran of [11, 10.5, 10, 9.5]) { const r = gambarSK(h, ukuran); if (r.muat || ukuran === 9.5) return r.pdf; }
+}
+function gambarSK(h, ukuran) {
+    const d = h.isi, lebar = d.kertas === "A4" ? 595.28 : 595.28, tinggi = d.kertas === "A4" ? 841.89 : 935.45, pdf = new jspdf.jsPDF({ unit: "pt", format: [lebar, tinggi], compress: true });
+    const kiri = 65, kanan = lebar - 50, baris = ukuran * 1.17, bersih = t => String(t).replace(/[\u2018\u2019\u02bb\u02bc\u0060]/g, "'").replace(/[\u201c\u201d]/g, '"').normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7e\u2013\u2014]/g, "");
+    const huruf = (tebal, u) => { pdf.setFont("times", tebal ? "bold" : "normal"); pdf.setFontSize(u || ukuran); };
+    let y = 0;
+    const tengah = (t, u, garis) => { huruf(true, u); t = bersih(t); y += u * 1.17; pdf.text(t, lebar / 2, y, { align: "center" }); if (garis) { const w = pdf.getTextWidth(t); pdf.setLineWidth(0.8); pdf.line(lebar / 2 - w / 2, y + 2, lebar / 2 + w / 2, y + 2); } };
+    // Paragraf rata kiri-kanan; bagian = [[teks, tebal], ...]
+    const paragraf = (bagian, x, sampai, rata) => {
+        const kata = [];
+        bagian.forEach(([t, b]) => bersih(t).split(/(\s+)/).forEach(k => { if (!k) return; if (/^\s+$/.test(k)) { if (kata.length) kata[kata.length - 1].spasi = true; } else { huruf(b); kata.push({ k, b, w: pdf.getTextWidth(k) }); } }));
+        huruf(false);
+        const spasi = pdf.getTextWidth(" "), garis = [[]];
+        let isi = 0;
+        kata.forEach((w, i) => { const jarak = i && kata[i - 1].spasi ? spasi : 0; if (garis[garis.length - 1].length && jarak && isi + jarak + w.w > sampai - x) { garis.push([w]); isi = w.w; } else { garis[garis.length - 1].push(w); isi += jarak + w.w; } });
+        garis.forEach((g, n) => {
+            y += baris;
+            const celah = g.slice(0, -1).filter(w => w.spasi).length, sisa = sampai - x - g.reduce((s, w) => s + w.w, 0) - celah * spasi, tambah = rata !== false && n < garis.length - 1 && celah ? sisa / celah : 0;
+            let px = x;
+            g.forEach(w => { huruf(w.b); pdf.text(w.k, px, y); px += w.w + (w.spasi ? spasi + tambah : 0); });
+        });
+    };
+    const label = (a, x, t) => { huruf(false); pdf.text(bersih(a), x, y + baris); if (t) pdf.text(":", t, y + baris); };
+    const isian = 135, butir = 22;
+
+    pdf.addImage("data:image/png;base64," + h.kop, "PNG", 45, 18, lebar - 80, (lebar - 80) * 299 / 1789, "kop", "FAST");
+    y = 18 + (lebar - 80) * 299 / 1789 + 4;
+    tengah("SURAT KEPUTUSAN", 14, true); tengah("Nomor: " + d.NOMOR, ukuran); y += 6;
+    tengah("TENTANG", 12.5); tengah("PENGANGKATAN " + d.JUDUL + " YAYASAN ANISAH FOUNDATION", 12); tengah(d.LEMBAGA, ukuran); tengah("TAHUN PERIODE " + d.TAHUN, ukuran); y += 7;
+    label("Ketua Yayasan Anisah Foundation :", kiri); y += baris;
+    const huruf2 = (daftar, judul) => { label(judul, kiri, isian); daftar.forEach((p, i) => { huruf(false); pdf.text(String.fromCharCode(97 + i) + ".", isian + 12, y + baris); paragraf(p, isian + 12 + butir, kanan); }); };
+    huruf2([
+        [[`Bahwa untuk menjamin kelancaran proses belajar mengajar dan bimbingan ${d.PESERTA} ${d.LEMBAGA} ${d.ALAMAT} pada tahun pelajaran ${d.TAHUN} perlu mengangkat `], [d.STATUS, true], ["."]],
+        [[`Bahwa untuk mengisi formasi kebutuhan Guru di ${d.LEMBAGA} Tahun Pelajaran ${d.TAHUN} dianggap perlu mengangkat dan menugaskan yang namanya tersebut dalam Surat Keputusan ini.`]],
+        [["Bahwa untuk memenuhi maksud pada huruf a dan b di atas, perlu ditetapkan dengan Surat Keputusan Ketua Yayasan."]]
+    ], "Menimbang");
+    huruf2(d.dasar.map(t => [[t]]), "Mengingat");
+    y += 6; tengah("MEMUTUSKAN", 12); y += 5;
+    label("Menetapkan", kiri); y += baris;
+    label("Pertama", kiri, isian);
+    paragraf([[`Terhitung Mulai Tanggal ${d.TMT} Diangkat Sebagai `], [d.STATUS, true], [` ${d.SINGKATAN} Tahun Pelajaran ${d.TAHUN} :`]], isian + 12, kanan);
+    d.data.forEach(([a, b]) => { label(a, isian + 34, isian + 142); paragraf([[b]], isian + 152, kanan, false); });
+    label("Kedua", kiri, isian); paragraf([[`Surat Keputusan ini berlaku sejak tanggal ditetapkan sampai ${d.SAMPAI}.`]], isian + 12, kanan);
+    label("Ketiga", kiri, isian); paragraf([["Apabila di kemudian hari terdapat kesalahan atau kekeliruan dalam keputusan ini akan diadakan perbaikan sebagaimana mestinya."]], isian + 12, kanan);
+
+    y += 9;
+    const atas = y, x = 340, tautan = "https://anisahfoundation.com/?sk=" + h.kode;
+    label("Ditetapkan di", x, x + 76); pdf.text(bersih(d.TEMPAT), x + 82, y + baris); y += baris;
+    label("Pada tanggal", x, x + 76); pdf.text(bersih(d.DITETAPKAN), x + 82, y + baris); y += baris;
+    label("Ketua Yayasan Anisah Foundation", x); y += baris;
+    y += 58; huruf(true); const ketua = bersih(d.KETUA); pdf.text(ketua, x, y); pdf.setLineWidth(0.7); pdf.line(x, y + 2, x + pdf.getTextWidth(ketua), y + 2);
+    pdf.addImage("data:image/png;base64," + h.ttd, "PNG", x - 22, y - 70, 171, 79.8, "ttd", "FAST");
+    qrSK(pdf, tautan, kiri, atas + 6, 74);
+    huruf(true, 8.5); pdf.text("Cek keaslian SK ini", kiri + 82, atas + 16); huruf(false, 8.5); pdf.text(["Pindai barcode, atau buka", "anisahfoundation.com, pilih", "Cek Keaslian SK, lalu ketik kode:"], kiri + 82, atas + 27); huruf(true, 9.5); pdf.text(h.kode.toUpperCase().match(/.{4}/g).join("-"), kiri + 82, atas + 61); huruf(false, 8); pdf.text("Disahkan " + bersih(h.disahkan), kiri + 82, atas + 74);
+    y += 8; label("Tembusan :", kiri); y += baris;
+    d.tembusan.forEach((t, i) => { huruf(false); pdf.text((i + 1) + ".", kiri + 17, y + baris); paragraf([[t]], kiri + 34, kanan, false); });
+    pdf.setProperties({ title: "SK " + d.NAMA, subject: d.NOMOR, author: "Yayasan Anisah Foundation" });
+    return { pdf, muat: y < tinggi - 18 };
+}
+// Digambar sebagai kotak, bukan foto, supaya tajam saat dicetak.
+function qrSK(pdf, teks, x, y, sisi) {
+    const q = new QRCode(document.createElement("div"), { text: teks, width: 64, height: 64, correctLevel: QRCode.CorrectLevel.M })._oQRCode, n = q.getModuleCount(), s = sisi / n;
+    pdf.setFillColor(0, 0, 0);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) { let a = 1; while (c + a < n && q.isDark(r, c + a)) a++; pdf.rect(x + c * s, y + r * s, a * s + 0.05, s + 0.05, "F"); c += a; }
+}
+
+/* Halaman cek keaslian: terbuka dari barcode (anisahfoundation.com/?sk=KODE) atau tombol di menu Masuk. */
+async function bukaCekSK(kode) {
+    let k = document.getElementById("cekSK");
+    if (!k) { k = document.createElement("div"); k.id = "cekSK"; k.setAttribute("role", "dialog"); k.setAttribute("aria-label", "Cek keaslian SK"); document.body.append(k); }
+    document.documentElement.classList.add("cek-sk");
+    const isi = html => { k.innerHTML = `<div class="cek-isi"><div class="cek-kop"><img src="favicon.png" alt=""><p><b>Yayasan Anisah Foundation</b><br>Pemeriksaan keaslian SK</p></div>${html}<a href="./">Buka website yayasan</a></div>`; k.scrollTop = 0; };
+    const formulir = awal => `<form onsubmit="event.preventDefault();bukaCekSK(this.kode.value)"><label>Kode di samping barcode<input name="kode" value="${escapeHTML(awal || "")}" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><button type="submit">Periksa</button></form>`;
+    if (!String(kode || "").trim()) return isi(`<h1>Periksa keaslian SK</h1><p>Ketik kode yang tercetak di samping barcode pada SK.</p>${formulir("")}`);
+    isi("<h1>Memeriksa SK...</h1>");
+    try {
+        const h = await apiPost({ action: "sk_cek", kode: kode });
+        const b = { berlaku: ["ya", "SK ini asli dan masih berlaku", "Tercatat resmi di Yayasan Anisah Foundation."], habis: ["lewat", "SK ini asli, tetapi masa berlakunya sudah habis", "Tercatat resmi di Yayasan Anisah Foundation."], dicabut: ["tidak", "SK ini sudah dicabut", "SK pernah diterbitkan yayasan, tetapi sudah tidak berlaku."], diperbarui: ["lewat", "SK ini sedang diperbarui", "Datanya sedang diperbaiki yayasan. Mintalah SK yang terbaru."], tidak_ada: ["tidak", "SK tidak ditemukan", "Kode ini tidak ada di catatan yayasan. Periksa lagi kodenya. Kalau sudah benar, SK ini bukan terbitan yayasan yang tercatat di sini."] }[h.keadaan];
+        const baris = h.nama ? [["Nama", h.nama], ["Nomor SK", h.nomor], ["Diangkat sebagai", h.sebagai], ["Lembaga", h.lembaga], ["Tahun pelajaran", h.tahun], ["Berlaku sampai", h.sampai], ["Disahkan", h.disahkan + " oleh " + h.ketua + ", Ketua Yayasan"]] : [];
+        isi(`<div class="cek-hasil ${b[0]}" role="status"><h1>${b[1]}</h1><p>${b[2]}</p></div>${baris.length ? `<p><b>Cocokkan dengan SK yang Anda pegang.</b> Kalau ada yang berbeda, SK itu sudah diubah dan tidak sah.</p><dl>${baris.map(([x, y]) => `<div><dt>${x}</dt><dd>${escapeHTML(y)}</dd></div>`).join("")}</dl><p>Pastikan alamat di atas layar adalah <b>anisahfoundation.com</b>. Diperiksa ${new Date().toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" })}.</p>` : h.keadaan === "tidak_ada" ? formulir(kode) : ""}`);
+    } catch (error) { isi(`<div class="cek-hasil lewat"><h1>Belum bisa diperiksa</h1><p>${escapeHTML(error.message || error)}</p></div><p>Ini bukan berarti SK-nya palsu. Periksa internet, lalu coba lagi.</p>${formulir(kode)}`); }
+}
+(function () { const kode = new URLSearchParams(location.search).get("sk"); if (kode !== null) bukaCekSK(kode); })();
 
 /* ---------------- VIDEO LOGO DI BERANDA ---------------- */
 (function () {
